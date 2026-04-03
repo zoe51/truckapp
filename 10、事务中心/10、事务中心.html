@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HORIZON - 事件中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-container": "#586377",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffba38",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface-variant": "#434656",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001550",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "tertiary": "#714e00",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "inverse-surface": "#2e3132",
+                        "primary": "#329835",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-container": "#e9f5e9",
+                        "on-tertiary-container": "#ffedd6",
+                        "outline-variant": "#c3c5d9",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed": "#d8e3fa",
+                        "inverse-primary": "#b6c4ff",
+                        "tertiary-fixed": "#ffdeac",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline": "#737688",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "secondary-container": "#d5e0f7",
+                        "surface-dim": "#d9dadb",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-fixed-variant": "#1c5d1e",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#002107",
+                        "tertiary-container": "#916400",
+                        "primary-fixed": "#b7f1b8",
+                        "on-tertiary-fixed-variant": "#604100",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-primary": "#ffffff",
+                        "secondary": "#545f72",
+                        "surface-tint": "#329835",
+                        "on-tertiary-fixed": "#281900"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, #329835 0%, #4caf50 100%);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen pb-32">
+<main class="pt-8 px-6 space-y-6">
+<!-- Restructured Quick Actions Section -->
+<section class="space-y-4">
+<!-- First Row: Full-width green card -->
+<button class="w-full gradient-primary text-on-primary p-6 rounded-2xl flex items-center justify-between shadow-lg shadow-primary/20 active:scale-[0.98] transition-all text-left">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="local_gas_station">local_gas_station</span>
+</div>
+<div>
+<p class="text-lg font-bold font-headline">去加油</p>
+<p class="text-xs text-on-primary/70">快速寻找并前往加油站</p>
+</div>
+</div>
+<span class="material-symbols-outlined opacity-50" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Second Row: Grid of four cards arranged in two rows -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Exception Reporting -->
+<button class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center gap-3 shadow-sm border border-surface-container active:scale-95 transition-all text-center">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed-dim/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="report_problem">report_problem</span>
+</div>
+<p class="text-xs font-bold font-headline leading-tight">异常上报</p>
+</button>
+<!-- Accident Reporting -->
+<button class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center gap-3 shadow-sm border border-surface-container active:scale-95 transition-all text-center">
+<div class="w-10 h-10 rounded-lg bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl" data-icon="car_crash">car_crash</span>
+</div>
+<p class="text-xs font-bold font-headline leading-tight">事故上报</p>
+</button>
+<!-- Vehicle Breakdown -->
+<button class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center gap-3 shadow-sm border border-surface-container active:scale-95 transition-all text-center">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="build">build</span>
+</div>
+<p class="text-xs font-bold font-headline leading-tight">车辆故障</p>
+</button>
+<!-- Fine Processing -->
+<button class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center gap-3 shadow-sm border border-surface-container active:scale-95 transition-all text-center">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="payments">payments</span>
+</div>
+<p class="text-xs font-bold font-headline leading-tight">罚单记录</p>
+</button>
+</div>
+</section>
+<!-- History List -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold font-headline">历史记录</h2>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-highest text-on-surface-variant active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4 border-l-4 border-error">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="car_crash">car_crash</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-background">交通事故处理</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">G15沈海高速 - 事故现场分析</p>
+<p class="text-[10px] text-outline mt-2">2023-11-25 09:15</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4 border-l-4 border-tertiary">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="speed">speed</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm text-on-background">超速行驶风险</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">限速 80km/h - 实际时速 95km/h</p>
+<p class="text-[10px] text-outline mt-2">2023-11-24 16:30</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm">跨境查验确认</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">霍尔果斯口岸 - A通道</p>
+<p class="text-[10px] text-outline mt-2">2023-11-24 14:30</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm">路检文件补录</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">文件编号: #203948</p>
+<p class="text-[10px] text-outline mt-2">2023-11-24 13:15</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center gap-4 opacity-70">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-sm">轮胎气压预警</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">右前轮气压恢复正常</p>
+<p class="text-[10px] text-outline mt-2">2023-11-24 10:45</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe pt-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 rounded-t-3xl shadow-[0px_-8px_24px_rgba(0,0,0,0.06)] z-50 h-24">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="local_shipping">local_shipping</span>
+<span class="text-[11px] font-semibold font-inter">行程</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-2xl px-6 py-2 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="notification_important">notification_important</span>
+<span class="text-[11px] font-semibold font-inter">事务</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-2 hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-[11px] font-semibold font-inter">我</span>
+</a>
+</nav>
+<!-- Floating AI Assistant FAB -->
+<button class="fixed right-6 bottom-28 w-14 h-14 gradient-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="smart_toy">smart_toy</span>
+</button>
+</body></html>

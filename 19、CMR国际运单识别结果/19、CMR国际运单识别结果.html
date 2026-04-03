@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head><title>CMR国际运单识别结果</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-panel {
+            background: rgba(245, 251, 239, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, #006e15 0%, #1c8726 100%);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5fbef;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f5fbef",
+                    "on-primary-container": "#f7fff0",
+                    "surface-container-low": "#f0f6e9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1c8726",
+                    "background": "#f5fbef",
+                    "surface-dim": "#d6dcd0",
+                    "surface": "#f5fbef",
+                    "surface-tint": "#006e15",
+                    "tertiary-fixed": "#ffd9e3",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#a42d61",
+                    "secondary-fixed": "#c3eeb8",
+                    "on-surface": "#171d16",
+                    "on-background": "#171d16",
+                    "surface-container-high": "#e4eade",
+                    "on-tertiary-fixed": "#3e001e",
+                    "surface-container": "#eaf0e3",
+                    "on-tertiary-fixed-variant": "#88144c",
+                    "outline-variant": "#becab8",
+                    "inverse-on-surface": "#edf3e6",
+                    "on-primary-fixed": "#002202",
+                    "outline": "#6f7a6a",
+                    "secondary-container": "#c0ebb6",
+                    "secondary": "#42673d",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee4d8",
+                    "secondary-fixed-dim": "#a7d29e",
+                    "on-surface-variant": "#3f4a3c",
+                    "on-secondary-fixed": "#002202",
+                    "inverse-surface": "#2c322a",
+                    "on-secondary-container": "#466c41",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#dee4d8",
+                    "tertiary-container": "#c4467a",
+                    "on-primary-fixed-variant": "#00530e",
+                    "on-secondary-fixed-variant": "#2b4f27",
+                    "primary-fixed": "#92fa89",
+                    "primary": "#006b15",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-fixed-dim": "#ffb0c9",
+                    "primary-fixed-dim": "#77dd70",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#77dd70"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+<div class="flex items-center w-full px-4 h-16">
+<button class="p-2 mr-2 text-green-600 dark:text-green-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-extrabold text-slate-900 dark:text-slate-50 font-['Manrope'] tracking-tight">CMR国际运单识别结果</h1>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-[1px] w-full"></div>
+</header>
+<main class="max-w-2xl mx-auto px-4 pb-32 pt-6">
+<!-- Document Preview Card -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-3 px-2">
+<h2 class="text-on-surface font-headline font-bold text-lg tracking-tight">原始运单预览</h2>
+<span class="text-primary font-bold text-xs bg-primary-container/20 px-3 py-1 rounded-full border border-primary/20">AI 解析完成</span>
+</div>
+<div class="relative overflow-hidden rounded-xl shadow-lg shadow-on-primary-fixed/5 group">
+<img class="w-full object-contain h-auto" data-alt="High-resolution scan of an official international CMR road waybill document with handwritten and typed logistical details on grey-blue paper" src="https://lh3.googleusercontent.com/aida/ADBb0uhaTr14cDj8tDGgXQNk0nOLGt5n9-tdXb0OM2lU-mCr0fueI84DJqv8ttACZUSF1KNFqljhVo46VdzIx1GF8MAdjAwRYv0mLvWlwjKASzu0OSUyAqZae2G7JkkU4b-wQ4X5oV4xwtwIeB-RTWNa-DzNKtdT-7m0e24-oHh9WvNX70RmInaQxzz1WI3sejINL5hJD_wtyZPeTL7aFTGt4-KWa3la7bFPRu08VwLY9uI1ilG4dxj_M345LBXl2OAedFtRp4esDtpY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+<span class="text-white text-sm font-medium flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">zoom_in</span> 点击查看大图
+                    </span>
+</div>
+</div>
+</section>
+<!-- Extracted Fields Bento Grid -->
+<div class="space-y-6">
+<!-- 1. Parties -->
+<section class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">groups</span>
+<h3 class="font-headline font-bold text-on-surface">1. 参与方信息 (Parties)</h3>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">发货人 (Shipper)</label>
+<p class="text-on-surface font-semibold text-base">CHANGAN INTERNATIONAL</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">收货人 (Consignee)</label>
+<p class="text-on-surface font-semibold text-base">ООО «ЧАНЪАНЬ МОТОРС РУС»</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">承运人 (Carrier)</label>
+<p class="text-on-surface font-semibold text-base">EMS Kyrgyz Post</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Transportation & 3. Goods -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Transportation -->
+<section class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<h3 class="font-headline font-bold text-on-surface">2. 运输信息</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/15">
+<span class="text-sm text-on-surface-variant">装货地点</span>
+<span class="font-semibold text-on-surface">HORGOS, CHINA</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/15">
+<span class="text-sm text-on-surface-variant">卸货地点</span>
+<span class="font-semibold text-on-surface">MOSCOW, RUSSIA</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-sm text-on-surface-variant">运输路线/国家</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-xs font-bold">CN -&gt; RU</span>
+</div>
+</div>
+</section>
+<!-- Goods -->
+<section class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h3 class="font-headline font-bold text-on-surface">3. 货物信息</h3>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-3">
+<div class="col-span-2 bg-surface-container-lowest p-3 rounded-lg">
+<label class="block text-[10px] font-bold text-on-surface-variant mb-0.5">货物名称</label>
+<p class="text-sm font-bold truncate">HOBLII АВТОМОБИЛЬ</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<label class="block text-[10px] font-bold text-on-surface-variant mb-0.5">件数</label>
+<p class="text-sm font-bold">8 Units</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<label class="block text-[10px] font-bold text-on-surface-variant mb-0.5">毛重</label>
+<p class="text-sm font-bold">12280 kg</p>
+</div>
+</div>
+</section>
+</div>
+<!-- 4. Compliance & 5. Fees -->
+<section class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Compliance -->
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">security</span>
+<h3 class="font-headline font-bold text-on-surface">4. 合规与风险</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">是否危险品</span>
+<span class="text-primary font-bold">否</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">随附文件</span>
+<div class="flex gap-2">
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">Packing List</span>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">Invoice</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Fees -->
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h3 class="font-headline font-bold text-on-surface">5. 费用与条款</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">支付方式</span>
+<span class="font-semibold">Freight Paid</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">费用说明</span>
+<span class="font-semibold">按合同</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 6. Time & Signatures -->
+<section class="bg-surface-container-low rounded-xl p-5 shadow-sm border-l-4 border-primary">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+<h3 class="font-headline font-bold text-on-surface">6. 时间与签署 (Signatures)</h3>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant mb-1">装货日期</label>
+<p class="font-headline font-extrabold text-lg">20.10.2025</p>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant mb-1">签发地点</label>
+<p class="font-headline font-extrabold text-lg">Nur Zholy</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                        发货人已签署
+                    </div>
+<div class="flex items-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                        承运人已签署
+                    </div>
+<div class="flex items-center gap-1.5 bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1.5 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-[16px]">pending</span>
+                        收货人待签收
+                    </div>
+</div>
+</section>
+</div>
+</main>
+<!-- Fixed Action Footer -->
+<div class="fixed bottom-0 left-0 right-0 p-6 glass-panel border-t border-outline-variant/15 z-40">
+<div class="max-w-2xl mx-auto">
+<button class="w-full py-4 gradient-primary text-on-primary font-headline font-extrabold text-lg rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">verified</span>
+                确认并存档
+            </button>
+</div>
+</div>
+</body></html>

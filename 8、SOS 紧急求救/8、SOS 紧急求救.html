@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#329835",
+                    "background-light": "#f6f8f6",
+                    "background-dark": "#141e14",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e4eade",
+                    "secondary": "#42673d",
+                    "tertiary-fixed-dim": "#ffb0c9",
+                    "primary-fixed-dim": "#77dd70",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f0f6e9",
+                    "surface-bright": "#f5fbef",
+                    "secondary-container": "#c0ebb6",
+                    "on-primary-fixed": "#002202",
+                    "on-primary-container": "#f7fff0",
+                    "tertiary-container": "#c4467a",
+                    "surface-container-highest": "#dee4d8",
+                    "inverse-surface": "#2c322a",
+                    "primary-fixed": "#92fa89",
+                    "outline-variant": "#becab8",
+                    "on-background": "#171d16",
+                    "on-secondary-container": "#466c41",
+                    "on-error": "#ffffff",
+                    "primary-container": "#329835",
+                    "background": "#f5fbef",
+                    "on-surface-variant": "#3f4a3c",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#c3eeb8",
+                    "on-tertiary-fixed": "#3e001e",
+                    "on-surface": "#171d16",
+                    "on-secondary-fixed": "#002202",
+                    "surface-container": "#eaf0e3",
+                    "on-tertiary-fixed-variant": "#88144c",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d6dcd0",
+                    "surface-tint": "#329835",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dee4d8",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#2b4f27",
+                    "inverse-primary": "#77dd70",
+                    "on-primary-fixed-variant": "#00530e",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#a7d29e",
+                    "tertiary-fixed": "#ffd9e3",
+                    "tertiary": "#a42d61",
+                    "surface": "#f5fbef",
+                    "outline": "#6f7a6a",
+                    "inverse-on-surface": "#edf3e6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "display": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .emergency-glow {
+            box-shadow: 0 0 40px rgba(186, 26, 26, 0.2);
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface select-none overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<header class="w-full top-0 sticky z-50 bg-stone-50 dark:bg-zinc-950 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4 transition-transform duration-200 active:scale-95 text-green-700 dark:text-green-500">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-['Manrope'] font-bold tracking-tight text-xl font-black text-zinc-900 dark:text-zinc-50">紧急响应</span>
+</div>
+<div class="bg-error px-3 py-1 rounded-full text-on-error font-bold text-xs">
+            LIVE SOS
+        </div>
+</header>
+<main class="min-h-[calc(100vh-64px)] px-4 flex flex-col gap-6 pt-4 max-w-2xl mx-auto pb-8">
+<!-- Countdown Section: High Contrast Visual Anchor -->
+<section class="flex flex-col items-center justify-center py-8 relative">
+<!-- Animated Background Pulse (Static CSS representation) -->
+<div class="absolute inset-0 bg-error/5 rounded-full blur-3xl scale-75"></div>
+<div class="relative w-56 h-56 md:w-64 md:h-64 rounded-full border-[12px] border-error-container flex items-center justify-center bg-surface-container-lowest emergency-glow">
+<div class="absolute inset-0 rounded-full border-[12px] border-error border-t-transparent -rotate-45"></div>
+<div class="flex flex-col items-center">
+<span class="text-7xl font-headline font-extrabold text-error">08</span>
+<span class="text-on-surface-variant font-label font-bold tracking-widest">秒</span>
+</div>
+</div>
+<div class="mt-8 text-center px-4">
+<h1 class="text-2xl md:text-3xl font-headline font-extrabold text-on-surface mb-2">您还好吗？</h1>
+<p class="text-on-surface-variant font-medium leading-relaxed">
+                    车牌号: <span class="font-bold">A 123 BC 777</span><br/>
+                    系统将在 8 秒后自动上报车队
+                </p>
+</div>
+</section>
+<!-- Immediate Status Check -->
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center justify-center gap-3 transition-all duration-300 active:scale-90 shadow-sm border-2 border-error/10">
+<span class="material-symbols-outlined text-4xl text-error" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-headline font-bold text-lg">我受伤了</span>
+</button>
+<button class="bg-surface-container-lowest p-6 rounded-xl flex flex-col items-center justify-center gap-3 transition-all duration-300 active:scale-90 shadow-sm border-2 border-primary/10">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-headline font-bold text-lg">我没有受伤</span>
+</button>
+</div>
+<!-- Quick Actions Cluster -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Emergency Call - Signature Gradient -->
+<button class="col-span-1 md:col-span-2 h-20 bg-gradient-to-br from-error to-red-800 text-on-error rounded-xl flex items-center justify-between px-8 shadow-[0px_12px_32px_rgba(186,26,26,0.15)] transition-all duration-300 active:scale-95">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-3xl" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+<span class="text-xl font-headline font-extrabold tracking-wide">紧急呼叫车队经理</span>
+</div>
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Fleet Interaction -->
+<!-- Hospital Search -->
+</div>
+<!-- Location Display (HUD Widget Style) -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden relative border border-outline-variant/10">
+<div class="absolute inset-0 opacity-40">
+<img class="w-full h-full object-cover" data-alt="simplified vector map of current urban road location with a red pulsing pin and subtle grid lines" data-location="Beijing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm1r42wqMIvSoAaNcCaLaZRDSbgMlw-XGAKryd7cDwdoKC7ASFoqee8MMcwvg1_ozF_rk-kHL91dqK3eZjhtXKNruHQRdQDutwFLbn0skqPVuuOaSb0gII376_2uOkTv7dycxDCYLylG1MDL4g0Qve7X6SNQx1t0BlF89zBwvoHQYMKncOnAIQ9DtYysy48CGAD2gzzAYFoZXCReUsHCUICsfDFzEEAaA0eAS9dM_OnHwNfdHMkrOLSz6Xf2K6Wij5pckDyblD1M8"/>
+</div>
+<div class="relative p-6 backdrop-blur-custom bg-surface-container-low/80 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-xs font-bold tracking-widest uppercase">当前实时位置</span>
+</div>
+<p class="text-lg font-bold leading-tight">科尔代口岸 Korday Border Crossing</p>
+<p class="text-xs font-label text-on-surface-variant">GPS: 43.0315° N, 74.7153° E</p>
+</div>
+</div>
+<!-- Secondary Action: Incident Report -->
+</main>
+<!-- Bottom Navigation Shell -->
+<!-- Contextual FAB Suppressed as per rule: Hide FAB on Details/Emergency/Transactional screens -->
+</body></html>

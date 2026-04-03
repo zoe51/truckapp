@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>事故现场分析 (重构版) - Horizon Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class", 
+  theme: {
+    extend: {
+      colors: {
+        primary: "#329835", 
+        "on-primary": "#ffffff", 
+        "primary-container": "#e8f5e9", 
+        "on-primary-container": "#1b5e20", 
+        secondary: "#42673d", 
+        "on-secondary": "#ffffff", 
+        surface: "#f5fbef", 
+        "on-surface": "#171d16", 
+        "surface-variant": "#dee4d8", 
+        "on-surface-variant": "#3f4a3c", 
+        outline: "#6f7a6a", 
+        error: "#ba1a1a", 
+        "on-error": "#ffffff", 
+        "error-container": "#ffdad6", 
+        "on-error-container": "#93000a", 
+        tertiary: "#a42d61", 
+        "on-tertiary": "#ffffff", 
+        "tertiary-container": "#c4467a", 
+        "on-tertiary-container": "#fffbff", 
+        background: "#f5fbef"
+      }, 
+      fontFamily: {
+        headline: ["Manrope"], 
+        body: ["Inter"], 
+        label: ["Inter"], 
+        display: "Manrope"
+      }, 
+      borderRadius: {
+        DEFAULT: "0.25rem", 
+        lg: "0.5rem", 
+        xl: "0.75rem", 
+        full: "9999px"
+      }
+    }
+  }
+};
+</script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .headline-font { font-family: 'Manrope', sans-serif; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-10">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-surface-variant flex items-center justify-between px-4 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</span>
+<h1 class="text-sm font-extrabold headline-font tracking-[0.15em] text-on-surface uppercase">事故上报</h1>
+</div>
+<div class="flex items-center">
+<span class="text-[10px] font-black text-error bg-error-container px-2 py-1 rounded border border-error/20">实时分析</span>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-2xl mx-auto space-y-6">
+<!-- Page Title -->
+<div class="py-2">
+<h2 class="text-2xl font-extrabold headline-font text-on-surface tracking-tight">事故现场分析</h2>
+<p class="text-on-surface-variant text-xs mt-1 font-medium">AI 实时碰撞检测与证据固化系统</p>
+</div>
+<!-- Tactical Surveillance View -->
+<section class="bg-black rounded-xl overflow-hidden relative shadow-lg">
+<div class="aspect-video w-full relative">
+<img alt="事故现场记录图" class="w-full h-full object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaXP-6NssTFRl0gIBf0mOAt85t7ueNBrJOxYEqfwnqn41kwDKeSSsKui3uayOOqHoDHtCh95ODeclP3YXa1rsKhwwDwAPn5Bns4wrhNw5j4y2wLf2J7Wd5N1egbAZFeriGWRxLlnZmfQJG55uEx9BI_VcgQiPFxNk02sAPblivNuLP8er5SSu24QNArQNXuzKYf22XMoZWIzX89vNrOVw5mRAiOeCshTIEkXsNO3w9FoRP5-m0pX5cVIMwQmq974npjsBDxS2vm1U"/>
+<!-- HUD Overlays -->
+<div class="absolute inset-0 p-4 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start">
+<div class="bg-primary px-2 py-0.5 rounded-sm">
+<span class="text-[9px] text-white font-bold tracking-widest uppercase">摄像头 01: 前向</span>
+</div>
+<div class="text-white text-[9px] font-mono leading-tight text-right drop-shadow-md">
+<div>2023-10-24</div>
+<div>16:52:07</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-error rounded-full animate-pulse"></div>
+<span class="text-white text-[10px] font-black tracking-tighter drop-shadow-md uppercase">已检测到碰撞 - 冲击瞬间</span>
+</div>
+</div>
+</div>
+<!-- Camera Selection (Scrollable) -->
+<div class="p-2 flex gap-2 overflow-x-auto no-scrollbar bg-zinc-900 border-t border-white/10">
+<button class="flex-none px-4 py-2 bg-primary text-white text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 前向
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 右后
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 左侧
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 驾驶室
+                </button>
+</div>
+</section>
+<!-- Multi-image Upload Section -->
+<section class="bg-white p-5 rounded-xl border border-surface-variant shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface headline-font text-sm uppercase tracking-wider">现场照片记录</h3>
+<span class="text-[10px] text-on-surface-variant font-medium">已上传 4 张</span>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant bg-surface-container-low">
+<img alt="照片 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYCKf6UZzG97I-tunQAXKo4bEDcX7rlvU5COp9QkN2J0m2dp-GFPZPOGMKOFahRhMsm-MCSBPrhLnii2_10S8A3tvzH6yDDVVwFT7xNdNWFPv2bk-miMRu1nrqOy17FOF2QyNugjfTM5JcX4CEx5D_jjtheYsngFlC49Upu8yruOJR112wtcJzLWlkr4o2mPS_xd5tfx_V1VgWPog0ARhg9MNQfUwKBJWYUwsuqKmpAUL-XJotGjC0hBauIubtPH-7s4gd8tCSvms"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant bg-surface-container-low">
+<img alt="照片 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATjGe6bnVZS5YYowWlqqGrUHZXKt36f3Di0M7vD_8xouNI3nhDU6l4DPRGSzcE6Ny06GT--O0GsHrg34zi6uyrNajFX5QLxVXxNsXbkWtX5uGxAoIrwnphbyMVcY2HblYpOlGWN8aivjeegtBVLe1JXvRnDIPoZSHIUDDJvgGSe93OquJSfdFHTTHxlnznPDhlbe58W0MPNg2S6NwkqA7dcCmVmrU6u7yvHz7_C3TG0ZvQx0tsxfRHcp88fTZfo2X3d-ILzDymPbE"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant bg-surface-container-low">
+<img alt="照片 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMpKnJfdtaNSf5kUeWuKXkwPEPJswQdcbk_iYvVuLMo1WC2cEtycVBFqp2ubaEdkG7X3klWWN-lYcIqrbWG11P0ZPs3UIGuyh6QSbuD4H2ewBEBNdazc4jx-SPSK78WXUdFddS2YDXLrIyQt1zfirpPGkjQrtq1dv-Gh8zpdm7sCCN8Bx5G7Q9Msnp6wBOW83ov9Dlcv3fqCS_MMShRx7t_ifmRDphTMsNRs6V64BnD7iDrK0MJ9f8YAJzAQlBqVjmuQeK9Ws4Poo"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-surface-variant bg-surface-container-low">
+<img alt="照片 4" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC2CofLkoTNkjp4lTolcICZk5d7UBrcid5AHtnCEquJxvoa4LM0ZDdpD9R9w1W_b--JkeZ8A1yWcrwW9ClZLnwXRnVZ36ZlsfMuoDjBBctJnhebSvJ3i8ifj7d_rFiR4PG6AaYp1Q0IF7CPDypFANlKX4fl6aP7Xu7GJGVdS-IKKmg4oUy9bAYlEdWONHcTyi9VCwK_mWsP16s1hSDztq3A6zGAtoHUDBpC_ET1GMME2bPalaRdj4Fg3vpATsvb6c9CmUPP0-Jmdc"/>
+</div>
+<button class="col-span-4 mt-2 w-full py-4 rounded-lg border-2 border-dashed border-primary/30 bg-primary/5 flex flex-col items-center justify-center gap-1 active:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-primary font-bold text-xs">添加现场照片</span>
+</button>
+</div>
+</section>
+<!-- AI Analysis Module -->
+<section class="rounded-xl space-y-4">
+<div class="py-2">
+<button class="w-full bg-primary hover:opacity-90 text-white h-14 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-bold headline-font text-sm uppercase tracking-wide">AI 生成事故诊断报告</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant mt-3 px-4">系统将根据视频回放及现场照片自动生成事故责任判定初稿</p>
+</div>
+</section>
+</main>
+</body></html>

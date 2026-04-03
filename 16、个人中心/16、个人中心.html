@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horizon 司机个人中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f8f9fa",
+              "on-background": "#191c1d",
+              "surface-variant": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-container": "#586377",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#ffba38",
+              "on-error": "#ffffff",
+              "surface-container-high": "#e7e8e9",
+              "on-surface-variant": "#434656",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-primary-fixed": "#001550",
+              "secondary-fixed-dim": "#bcc7de",
+              "tertiary": "#714e00",
+              "primary-fixed-dim": "#b6c4ff",
+              "inverse-surface": "#2e3132",
+              "primary": "#329835",
+              "surface-container-highest": "#e1e3e4",
+              "primary-container": "#329835",
+              "on-tertiary-container": "#ffedd6",
+              "outline-variant": "#c3c5d9",
+              "error": "#ba1a1a",
+              "surface": "#f8f9fa",
+              "secondary-fixed": "#d8e3fa",
+              "inverse-primary": "#b6c4ff",
+              "tertiary-fixed": "#ffdeac",
+              "inverse-on-surface": "#f0f1f2",
+              "outline": "#737688",
+              "on-secondary-fixed-variant": "#3c475a",
+              "secondary-container": "#d5e0f7",
+              "surface-dim": "#d9dadb",
+              "surface-bright": "#f8f9fa",
+              "on-primary-fixed-variant": "#267528",
+              "on-error-container": "#93000a",
+              "on-surface": "#191c1d",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#edffed",
+              "tertiary-container": "#916400",
+              "primary-fixed": "#dcf7dc",
+              "on-tertiary-fixed-variant": "#604100",
+              "on-secondary-fixed": "#111c2d",
+              "on-primary": "#ffffff",
+              "secondary": "#545f72",
+              "surface-tint": "#329835",
+              "on-tertiary-fixed": "#281900"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #329835 0%, #45b649 100%);
+        }
+        .blue-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+        }
+        body {
+          min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-primary/10">
+<img alt="driver portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMGGNQIl0SaHdtXwdCN8pEvfPdB7mYx8nFqXH2Nehz-u9qBo7STJHgFtNBD7MBLv1eRgAV-MJbB9bmnD0X-8AQMaHS4EuVp5GK-cj8RtuyoatdKMNts-NsTC6V1FCDRniLM5Y2m3JCTBqu1ZjRM2zsVoKyigNFLDGKrU6o99lLUA_j5oJrfIfP8ajUyNHrH2P0D-5R3rmRHvkcGcepxyUuuUBXbdswEnDFyng27Ul-3uU8a2XiaBJ_Z1OAwZxNbrAdFFmsubhZrPI"/>
+</div>
+<div>
+<span class="text-sm font-black tracking-tighter text-primary dark:text-green-500 font-headline block leading-tight">粤BHF688</span>
+<span class="text-[10px] font-bold text-on-surface-variant block leading-tight opacity-70">A123BC 777</span>
+<span class="text-[10px] text-on-surface-variant font-medium mt-0.5 block">王德山</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant">
+<div class="relative flex items-center justify-center w-full h-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</div>
+</button>
+</header>
+<main class="pt-24 px-4 max-w-md mx-auto space-y-6">
+<!-- Dual Wallet Section Side-by-Side -->
+<section class="grid grid-cols-2 gap-3 h-[180px]">
+<!-- Individual Wallet -->
+<div class="blue-gradient rounded-3xl shadow-[0px_8px_24px_rgba(37,99,235,0.15)] text-white relative overflow-hidden p-4 flex flex-col justify-between h-full">
+<div class="relative z-10">
+<p class="text-white/80 text-[10px] font-bold uppercase tracking-wider">个人钱包</p>
+<h2 class="text-lg font-black font-headline tracking-tight mt-1 whitespace-nowrap">₽ 45,200.00</h2>
+</div>
+<div class="relative z-10 mt-auto">
+<button class="w-full bg-white text-blue-600 font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform text-xs shadow-md">
+<span class="material-symbols-outlined text-base">qr_code_scanner</span>
+<span>扫码支付</span>
+</button>
+</div>
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+<!-- Working Wallet -->
+<div class="primary-gradient rounded-3xl shadow-[0px_8px_24px_rgba(50,152,53,0.15)] text-white relative overflow-hidden p-4 flex flex-col justify-between h-full">
+<div class="relative z-10">
+<p class="text-white/80 text-[10px] font-bold uppercase tracking-wider">工作钱包</p>
+<h2 class="text-lg font-black font-headline tracking-tight mt-1 whitespace-nowrap">₽ 100,000.00</h2>
+</div>
+<div class="relative z-10 mt-auto space-y-1.5">
+<div class="bg-white/20 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+<p class="text-[8px] text-white/80 font-bold uppercase">油耗结余</p>
+<p class="text-[11px] font-bold">₽ 82,400</p>
+</div>
+<div class="bg-white/20 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-white/10">
+<p class="text-[8px] text-white/80 font-bold uppercase">路桥专款</p>
+<p class="text-[11px] font-bold">₽ 17,600</p>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+</div>
+</section>
+<!-- Basic Info Section (Read-only) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-xs font-bold text-outline uppercase tracking-widest">基本信息</h3>
+</div>
+<div class="bg-white rounded-3xl p-4 shadow-sm space-y-4">
+<!-- Vehicle -->
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+<span class="text-sm font-bold font-headline uppercase tracking-tight">车辆档案</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-outline font-bold uppercase mb-0.5">车牌号</p>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm font-semibold text-primary">粤BHF688</p>
+<p class="text-sm font-semibold text-secondary">A123BC 777</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase mb-0.5">车型</p>
+<p class="text-sm font-semibold text-on-surface">13m 高栏 / 冷藏</p>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase mb-0.5">载重</p>
+<p class="text-sm font-semibold text-on-surface">22 吨</p>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase mb-0.5">年检状态</p>
+<p class="text-sm font-semibold text-green-600 flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>已完成
+                        </p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] text-outline font-bold uppercase mb-0.5">车架号</p>
+<p class="text-sm font-mono font-medium text-on-surface">LHGCM82633A123456</p>
+</div>
+</div>
+</div>
+<hr class="border-surface-variant"/>
+<!-- Fleet -->
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-bold font-headline uppercase tracking-tight">所属车队</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between">
+<p class="text-xs text-outline">车队名称</p>
+<p class="text-xs font-semibold text-on-surface">Horizon 跨境运输物流小组</p>
+</div>
+<div class="flex justify-between">
+<p class="text-xs text-outline">联系人 / 电话</p>
+<p class="text-xs font-semibold text-on-surface">李经理 / 138-0000-0000 <span class="material-symbols-outlined text-xs align-middle ml-1 text-primary">call</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Current Trip Section (Interactive) -->
+<section class="space-y-4">
+<h3 class="text-xs font-bold text-outline uppercase tracking-widest px-2">当前行程详情</h3>
+<div class="bg-white rounded-3xl p-2 shadow-sm space-y-6">
+<!-- Driver Documents Section -->
+<div class="space-y-2">
+<div class="px-3 pt-2">
+<p class="text-[11px] font-black text-primary uppercase tracking-widest font-headline">司机证照 (王德山)</p>
+</div>
+<div class="space-y-1 px-1">
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">护照</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">签证</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">行驶证以及俄语翻译公证件</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">驾驶证以及俄语翻译公证件</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">个人跨境保险</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Vehicle Documents Section -->
+<div class="space-y-2">
+<div class="px-3">
+<p class="text-[11px] font-black text-primary uppercase tracking-widest font-headline">车辆证照</p>
+</div>
+<div class="space-y-1 px-1">
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">行驶证（国际）</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">车辆通行证</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">车辆机械检定单</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">车辆跨境第三者强制保险</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-error/5 border border-transparent hover:bg-error/10 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">车辆跨境商业险</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-error uppercase">未上传</span>
+<button class="bg-primary text-white text-[10px] px-3 py-1.5 rounded-lg font-bold shadow-sm active:scale-95 transition-transform">去购买</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cargo Documents Section -->
+<div class="space-y-2 pb-2">
+<div class="px-3">
+<p class="text-[11px] font-black text-primary uppercase tracking-widest font-headline">货物信息及单据</p>
+</div>
+<div class="space-y-1 px-1">
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl border border-transparent hover:bg-error/10 transition-all cursor-pointer bg-white">
+<span class="text-[13px] font-semibold text-on-surface">CMR国际运单</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-error uppercase">未上传</span>
+<button class="bg-primary text-white text-[10px] px-3 py-1.5 rounded-lg font-bold shadow-sm active:scale-95 transition-transform">去上传</button>
+</div>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">贸易合同副本</span>
+<span class="text-[11px] font-bold text-primary">已上传</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-green-50/50 border border-transparent hover:border-primary/20 hover:bg-green-50 transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-on-surface">货物跨境保险</span>
+<span class="text-[11px] font-bold text-primary">已上传</span>
+</div>
+<div class="flex items-center justify-between min-h-[56px] px-4 rounded-2xl bg-surface-container-low border border-transparent transition-all cursor-pointer">
+<span class="text-[13px] font-semibold text-outline">货物超限证</span>
+<span class="text-[11px] font-bold text-outline">无需提供</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- History Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-2 mb-3">
+<h3 class="text-xs font-bold text-outline uppercase tracking-widest">历史行车记录</h3>
+<a class="text-xs font-bold text-primary hover:opacity-80 transition-opacity" href="#">查看全部</a>
+</div>
+<div class="bg-white rounded-3xl p-1 overflow-hidden">
+<a class="flex items-center p-4 gap-4 hover:bg-slate-50 transition-colors" href="#">
+<div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-on-surface">阿拉木图 - 莫斯科</h4>
+<p class="text-[10px] text-outline font-medium">2025.12.01 - 2026.01.30</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface-variant">王德山</p>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Settings & Actions -->
+<section class="space-y-3">
+<a class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<span class="font-bold text-on-surface-variant font-headline">系统设置</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<button class="w-full py-4 text-error font-bold rounded-2xl bg-error-container/30 mt-2 active:scale-[0.98] transition-transform">退出登录</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-t-3xl z-50 shadow-[0px_-12px_32px_rgba(50,152,53,0.08)]">
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2" href="#">
+<span class="material-symbols-outlined mb-1">local_shipping</span>
+<span class="text-[10px] font-bold font-inter uppercase tracking-widest">行程</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-6 py-2" href="#">
+<span class="material-symbols-outlined mb-1">assignment_late</span>
+<span class="text-[10px] font-bold font-inter uppercase tracking-widest">事件</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-green-50 text-primary rounded-2xl px-6 py-2 scale-110 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-[10px] font-bold font-inter uppercase tracking-widest">个人中心</span>
+</a>
+</nav>
+</body></html>

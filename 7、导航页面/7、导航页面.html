@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#d5e0f7",
+              "surface-bright": "#f8f9fa",
+              "tertiary-container": "#916400",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#111c2d",
+              "surface-dim": "#d9dadb",
+              "surface-container": "#edeeef",
+              "outline": "#737688",
+              "inverse-primary": "#b6c4ff",
+              "on-tertiary-fixed": "#281900",
+              "error-container": "#ffdad6",
+              "error": "#ba1a1a",
+              "surface": "#f8f9fa",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-fixed-variant": "#1a5c20",
+              "surface-container-high": "#e7e8e9",
+              "on-tertiary-fixed-variant": "#604100",
+              "on-primary": "#ffffff",
+              "primary-container": "#329835",
+              "outline-variant": "#c3c5d9",
+              "on-primary-fixed": "#002105",
+              "tertiary-fixed": "#ffdeac",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#329835",
+              "on-secondary-fixed-variant": "#3c475a",
+              "secondary": "#545f72",
+              "on-surface": "#191c1d",
+              "background": "#f8f9fa",
+              "on-primary-container": "#e8f5e9",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#ffba38",
+              "surface-tint": "#329835",
+              "surface-container-low": "#f3f4f5",
+              "secondary-fixed-dim": "#bcc7de",
+              "secondary-fixed": "#d8e3fa",
+              "on-surface-variant": "#434656",
+              "on-secondary": "#ffffff",
+              "primary-fixed-dim": "#a2d9a5",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#586377",
+              "on-error-container": "#93000a",
+              "on-tertiary-container": "#ffedd6",
+              "inverse-surface": "#2e3132",
+              "primary-fixed": "#d9f2da",
+              "surface-variant": "#e1e3e4",
+              "tertiary": "#714e00"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bottom-sheet {
+            transform: translateY(calc(100% - 140px));
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 80vh;
+        }
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+        .bottom-sheet-content {
+            overflow-y: auto;
+            max-height: calc(80vh - 30px);
+        }
+        .dropdown-card {
+            opacity: 0;
+            transform: translateY(-5px) scale(0.98);
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dropdown-card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface overflow-hidden h-screen w-screen select-none">
+<!-- Full Screen Map Background -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="High-resolution satellite navigation map view" data-location="Almaty" src="https://lh3.googleusercontent.com/aida/ADBb0ujl3sh_iiToaL3qKB6lkQJfof57edj_4PRYTVEzDu4yuOOwKpp852-yj5wfmGSCrB0RqKv4r2Jvf9pC9TXWH9E8cagUofNiWzwnkAddgEaLfZTwcSD-SSnPRcZpByZf16DfE6cDYZl_l_Iy0pzc--tnwTWAXHxnsijepAszW7aoCfUhuhWy7t-8-jkUBhDHmMM-lya31MsI4uZEK8dVfbYOiCQJ10YSkMJOIkMzd749gwAdofLEWuqlXnmsWbo5ARFIxSSDToOb"/>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl flex items-center px-4 h-20 shadow-sm border-b border-white/20 justify-between">
+<!-- Left button -->
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100/50 dark:bg-slate-800/50 hover:bg-slate-200/50 transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">close</span>
+</button>
+<!-- Centered Status Monitoring -->
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">驾驶风险状态监测</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-lg font-black text-slate-900 dark:text-white tracking-tight font-headline">安全 / 正常</span>
+</div>
+</div>
+<!-- Right Actions (Fuel Tank Status) -->
+<div class="flex items-center">
+<div class="flex items-center gap-4 cursor-pointer group" onclick="document.getElementById('statusDropdown').classList.toggle('active')">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">1号油箱</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-base">local_gas_station</span>
+<span class="text-lg font-black text-primary tracking-tight font-headline">59%</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">2号油箱</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-base">local_gas_station</span>
+<span class="text-lg font-black text-primary tracking-tight font-headline">41%</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm transition-transform duration-200 group-active:translate-y-0.5 ml-1">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Dropdown Detail Card (Full Width) -->
+<div class="dropdown-card active fixed top-20 left-0 right-0 glass-panel border-b border-on-surface-variant/10 shadow-xl z-40 overflow-hidden" id="statusDropdown">
+<div class="px-6 py-4 grid grid-cols-2 gap-x-8 gap-y-3">
+<!-- Left Column: Fuel Data -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center mb-0.5">
+<span class="text-xs font-semibold text-on-surface-variant">总油</span>
+<span class="text-sm font-black text-on-surface font-headline">465L</span>
+</div>
+<div class="flex justify-between items-center text-[11px]">
+<span class="text-on-surface-variant/80 font-medium">1路</span>
+<span class="font-bold text-primary">274.07L (59%)</span>
+</div>
+<div class="flex justify-between items-center text-[11px]">
+<span class="text-on-surface-variant/80 font-medium">2路</span>
+<span class="font-bold text-primary">191.32L (41%)</span>
+</div>
+</div>
+<!-- Right Column: ACC & Voltage -->
+<div class="flex flex-col justify-center gap-3 border-l border-on-surface-variant/10 pl-8">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tight">ACC 运行时间</span>
+<span class="text-xs font-bold text-on-surface">1时42分</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tight">当前电压</span>
+<span class="text-sm font-black text-blue-600 font-headline">28.1 V</span>
+</div>
+</div>
+</div>
+</div>
+<!-- HUD Indicators -->
+<div class="fixed right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-4">
+<!-- Speed Limit Indicator -->
+<div class="w-16 h-16 rounded-full bg-white border-4 border-error flex flex-col items-center justify-center shadow-xl">
+<span class="text-[9px] font-bold text-on-surface-variant">LIMIT</span>
+<span class="font-headline font-extrabold text-xl text-on-surface">80</span>
+</div>
+<!-- Current Speed -->
+<div class="glass-panel w-16 h-16 rounded-full flex flex-col items-center justify-center shadow-xl border-2 border-primary-container/20">
+<span class="font-headline font-extrabold text-2xl text-primary">74</span>
+<span class="text-[9px] font-bold text-primary">km/h</span>
+</div>
+</div>
+<!-- Safety SOS Button (Floating Left) -->
+<div class="fixed left-6 bottom-40 z-30">
+<button class="w-14 h-14 rounded-full bg-error text-on-error shadow-[0px_8px_24px_rgba(186,26,26,0.3)] flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">sos</span>
+</button>
+</div>
+<!-- AI Assistant Floating Icon -->
+<div class="fixed right-6 bottom-40 z-30">
+<button class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+</div>
+<!-- Main Navigation Card (Docked Bottom Sheet) -->
+<div class="fixed inset-x-0 bottom-0 z-50 bottom-sheet flex justify-center" id="bottomSheet">
+<div class="bg-surface-container-lowest w-full shadow-[0px_-12px_48px_rgba(0,21,80,0.12)] border-t border-white/40 rounded-t-3xl bottom-sheet-content">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-4 cursor-pointer sticky top-0 bg-surface-container-lowest z-10" onclick="document.getElementById('bottomSheet').classList.toggle('active')">
+<div class="w-12 h-1.5 rounded-full bg-slate-300/50"></div>
+</div>
+<div class="px-6 pb-10">
+<!-- Navigation Info -->
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-start gap-4">
+<div class="bg-primary p-3 rounded-2xl shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary text-3xl">turn_right</span>
+</div>
+<div>
+<h2 class="font-headline font-extrabold text-on-surface tracking-tighter text-3xl">1.2 km 后右转</h2>
+<p class="text-on-surface-variant text-sm font-medium">进入 A-2 国际货运专用通道</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wide">目的地</p>
+<p class="text-lg font-headline font-bold text-primary">阿拉木图</p>
+<p class="text-[10px] font-medium text-primary/70">(Almaty)</p>
+</div>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-container-low rounded-xl p-3">
+<p class="text-[10px] text-on-surface-variant font-bold mb-1">剩余时间</p>
+<p class="font-headline font-bold text-on-surface text-lg">6h 50m</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3">
+<p class="text-[10px] text-on-surface-variant font-bold mb-1">剩余距离</p>
+<p class="font-headline font-bold text-on-surface text-lg">342 km</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3">
+<p class="text-[10px] text-on-surface-variant font-bold mb-1">预计到达</p>
+<p class="font-headline font-bold text-on-surface text-lg">22:45</p>
+</div>
+</div>
+<!-- Quick Action Bar -->
+<div class="flex flex-col gap-3 mb-6">
+<p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-wider ml-1">沿途服务</p>
+<div class="flex items-center gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-secondary-fixed text-on-secondary-fixed font-bold rounded-xl active:scale-95 transition-transform border border-white/40">
+<span class="material-symbols-outlined text-lg text-primary">local_gas_station</span>
+<span class="text-xs">加油站</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-secondary-fixed text-on-secondary-fixed font-bold rounded-xl active:scale-95 transition-transform border border-white/40">
+<span class="material-symbols-outlined text-lg text-primary">restaurant</span>
+<span class="text-xs">餐饮</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-3.5 bg-secondary-fixed text-on-secondary-fixed font-bold rounded-xl active:scale-95 transition-transform border border-white/40">
+<span class="material-symbols-outlined text-lg text-primary">bed</span>
+<span class="text-xs">休息区</span>
+</button>
+</div>
+</div>
+<!-- Risk Warning Section -->
+<div class="flex flex-col gap-3">
+<p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-wider ml-1">风险预警 (最近30分钟)</p>
+<div class="flex flex-col gap-2">
+<!-- Red Congestion Alert Card -->
+<div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-red-600" style="font-variation-settings: 'FILL' 1;">traffic</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-red-800 font-bold text-sm">前方路段拥堵提示</span>
+<span class="text-red-600/70 text-[10px] font-bold">现在</span>
+</div>
+<p class="text-red-700 text-xs font-medium mt-0.5">前方 2km 处路段拥堵 (预计延迟 5 分钟)</p>
+</div>
+</div>
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-amber-600" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-amber-800 font-bold text-sm">超速提示</span>
+<span class="text-amber-600/70 text-[10px] font-bold">14:25</span>
+</div>
+<p class="text-amber-700 text-xs font-medium mt-0.5">超速比例 15% (当前速度 92km/h)</p>
+</div>
+</div>
+<div class="bg-orange-50 border border-orange-200 rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-orange-600" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-orange-800 font-bold text-sm">限行提示</span>
+<span class="text-orange-600/70 text-[10px] font-bold">14:10</span>
+</div>
+<p class="text-orange-700 text-xs font-medium mt-0.5">莫斯科路段对货车有限行政策</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('statusDropdown');
+            const header = document.querySelector('header');
+            if (dropdown && dropdown.classList.contains('active') && !header.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body></html>

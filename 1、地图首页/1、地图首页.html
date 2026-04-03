@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#c4c7c5",
+                        "surface-container-low": "#f0f4f0",
+                        "secondary-fixed": "#dce5dd",
+                        "on-tertiary-container": "#002107",
+                        "on-primary-fixed-variant": "#002107",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#d0e8d2",
+                        "primary-fixed-dim": "#87d98d",
+                        "surface-dim": "#d9dbd7",
+                        "surface-container": "#edf0ed",
+                        "on-surface-variant": "#444744",
+                        "inverse-surface": "#2f312f",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002107",
+                        "on-error": "#ffffff",
+                        "primary-container": "#329835",
+                        "on-surface": "#1a1c1a",
+                        "tertiary-fixed-dim": "#b5ccb7",
+                        "on-error-container": "#410002",
+                        "background": "#f9faf9",
+                        "on-secondary-container": "#1d1d1d",
+                        "on-secondary-fixed": "#161d17",
+                        "tertiary": "#3a693d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002107",
+                        "secondary": "#586259",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#329835",
+                        "secondary-container": "#dce5dd",
+                        "on-primary": "#ffffff",
+                        "outline": "#747974",
+                        "surface": "#f9faf9",
+                        "surface-container-high": "#e7e9e7",
+                        "surface-container-highest": "#e1e3e1",
+                        "surface-bright": "#f9faf9",
+                        "on-primary-container": "#ffffff",
+                        "secondary-fixed-dim": "#c0c9c1",
+                        "on-tertiary-fixed-variant": "#225127",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1ef",
+                        "primary": "#329835",
+                        "on-background": "#1a1c1a",
+                        "surface-variant": "#e1e4e1",
+                        "primary-fixed": "#aef5b2",
+                        "on-secondary-fixed-variant": "#414942",
+                        "tertiary-container": "#dce5dd",
+                        "inverse-primary": "#87d98d"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+            vertical-align: middle
+        }
+        body {
+            font-family: "Manrope", sans-serif
+        }
+        h1, h2, h3 {
+            font-family: "Manrope", sans-serif
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none
+        }
+        .map-background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image: url(https://lh3.googleusercontent.com/aida/ADBb0uifjvXfdrByuvWfjKDjftKjG4HQvISim0uQZMa2ZRGKCekSn8S6IWgXkM2mWyjEkDY4pGW5JDhUbI0591LRvt4qy3Q7vBE6nu-Yi41_cRCX1_4oPkOwfV6OhOFIViTMZ_STkXrJVnDHETHToJVGxeYhBNPZlwXiDg-9RKC1CiGDG-Z89yYVtBSBvDpvIMXkBv1eCvqYyTOMNetN1_dAjqlXT8Xiyw0ulujyKlcB953XAZz0ipiMNVgWE3UbKZAvybZv3liANni-kg);
+            background-size: cover;
+            background-position: center;
+            filter: saturate(1.2);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden h-screen w-screen font-body antialiased">
+<!-- Real-world Map Background Image -->
+<div class="map-background"></div>
+<!-- Top Navigation Area (Floating Search Cockpit) -->
+<header class="fixed top-0 left-0 w-full z-50 p-4 pt-6">
+<div class="max-w-xl mx-auto">
+<div class="bg-surface-container-lowest/90 backdrop-blur-2xl rounded-[2rem] p-5 shadow-[0px_12px_32px_rgba(50,152,53,0.08)]">
+<div class="flex items-center gap-3 bg-surface-container-low rounded-2xl p-4 transition-focus focus-within:ring-2 focus-within:ring-primary/20">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-medium placeholder:text-outline-variant" placeholder="搜索目的地 (莫斯科)..." type="text"/>
+<span class="material-symbols-outlined text-outline">mic</span>
+</div>
+<!-- Recent History -->
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="bg-surface-container text-on-surface-variant text-xs font-semibold px-3 py-2 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 库图佐夫大道
+                </span>
+<span class="bg-surface-container text-on-surface-variant text-xs font-semibold px-3 py-2 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 谢列梅捷沃
+                </span>
+<span class="bg-surface-container text-on-surface-variant text-xs font-semibold px-3 py-2 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">history</span> 莫斯科环城公路
+                </span>
+</div>
+</div>
+</div>
+</header>
+<!-- Right-side System Status Buttons -->
+<div class="fixed right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2">
+<div class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center shadow-md border border-white/40">
+<span class="material-symbols-outlined text-error text-2xl font-bold" data-icon="emergency">emergency</span>
+<span class="text-[8px] font-extrabold text-error mt-0.5">SOS</span>
+</div>
+<div class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-md border border-white/40">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="layers">layers</span>
+</div>
+<div class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-md border border-white/40">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="near_me">near_me</span>
+</div>
+<div class="w-14 h-14 bg-white/90 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-md border border-white/40">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="my_location">my_location</span>
+</div>
+</div>
+<!-- Floating AI Robot Button -->
+<div class="fixed right-4 bottom-28 z-50">
+<button class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white shadow-2xl shadow-primary/40 flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="face" style="font-variation-settings: 'FILL' 1;">face</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Reduced Height) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 py-4 z-50 bg-white/90 backdrop-blur-xl shadow-[0px_-12px_32px_rgba(50,152,53,0.08)] rounded-t-[2.5rem]">
+<!-- Trip (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-2xl px-8 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-bold text-[10px] uppercase tracking-wider mt-0.5">行程</span>
+</a>
+<!-- Tasks (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline px-8 py-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="event_note">event_note</span>
+<span class="font-bold text-[10px] uppercase tracking-wider mt-0.5">事务</span>
+</a>
+<!-- Me (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline px-8 py-2 hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="account_circle">account_circle</span>
+<span class="font-bold text-[10px] uppercase tracking-wider mt-0.5">我</span>
+</a>
+</nav>
+</body></html>

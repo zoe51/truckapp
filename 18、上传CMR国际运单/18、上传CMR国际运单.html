@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>上传CMR国际运单</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb0c9",
+                    "on-secondary-fixed": "#002202",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#2b4f27",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#c4467a",
+                    "inverse-surface": "#2c322a",
+                    "on-primary-container": "#f7fff0",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#77dd70",
+                    "inverse-on-surface": "#edf3e6",
+                    "tertiary-fixed": "#ffd9e3",
+                    "on-background": "#171d16",
+                    "surface-dim": "#d6dcd0",
+                    "surface-bright": "#f5fbef",
+                    "on-secondary-container": "#466c41",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#77dd70",
+                    "error-container": "#ffdad6",
+                    "background": "#f5fbef",
+                    "surface-container": "#eaf0e3",
+                    "tertiary": "#a42d61",
+                    "surface-container-high": "#e4eade",
+                    "outline": "#6f7a6a",
+                    "on-primary-fixed-variant": "#00530e",
+                    "secondary-container": "#c0ebb6",
+                    "surface-variant": "#dee4d8",
+                    "secondary": "#42673d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f0f6e9",
+                    "secondary-fixed-dim": "#a7d29e",
+                    "surface-container-highest": "#dee4d8",
+                    "surface": "#f5fbef",
+                    "outline-variant": "#becab8",
+                    "on-tertiary-fixed-variant": "#88144c",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary-fixed": "#3e001e",
+                    "on-surface": "#171d16",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#92fa89",
+                    "primary": "#329835",
+                    "on-primary-fixed": "#002202",
+                    "primary-container": "#329835",
+                    "on-surface-variant": "#3f4a3c",
+                    "surface-tint": "#329835",
+                    "secondary-fixed": "#c3eeb8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            overflow: hidden; /* Prevent body scroll */
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased h-full flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl shadow-sm h-16 shrink-0 flex items-center justify-between px-4 z-50">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold text-lg tracking-tight text-zinc-900 dark:text-zinc-50">上传CMR国际运单</h1>
+</div>
+</header>
+<!-- Main Mobile Container -->
+<main class="flex-grow flex flex-col p-4 gap-4 overflow-hidden max-w-lg mx-auto w-full">
+<!-- Multi-photo Preview Area (Flexible) -->
+<section class="flex-grow min-h-0 bg-surface-container-low rounded-xl relative overflow-hidden border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center transition-all">
+<div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-on-surface-variant/60">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-4xl">description</span>
+</div>
+<div class="text-center px-6">
+<p class="font-headline font-bold text-lg">点击下方按钮上传</p>
+<p class="text-sm opacity-70">支持CMR运单原件或复印件</p>
+</div>
+</div>
+<!-- Bottom Status Bar -->
+<div class="absolute bottom-3 left-3 right-3 h-10 bg-surface/60 backdrop-blur-md rounded-lg flex items-center px-4 justify-between">
+<span class="text-[10px] font-bold uppercase tracking-wider opacity-60">状态：等待采集</span>
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+</section>
+<!-- Upload Controls (Fixed height) -->
+<section class="grid grid-cols-2 gap-4 shrink-0">
+<!-- Take Photo -->
+<button class="flex flex-col items-center justify-center gap-2 p-5 bg-surface-container-lowest rounded-xl shadow-sm active:bg-surface-container-low active:scale-95 transition-all border border-outline-variant/20">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">photo_camera</span>
+</div>
+<p class="font-headline font-bold text-on-surface text-sm">拍摄照片</p>
+</button>
+<!-- Gallery Upload -->
+<button class="flex flex-col items-center justify-center gap-2 p-5 bg-surface-container-lowest rounded-xl shadow-sm active:bg-surface-container-low active:scale-95 transition-all border border-outline-variant/20">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-2xl">image</span>
+</div>
+<p class="font-headline font-bold text-on-surface text-sm">相册上传</p>
+</button>
+</section>
+<!-- Helper Text (Fixed height) -->
+<div class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 shrink-0">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">info</span>
+<p class="text-xs text-on-surface-variant leading-relaxed font-medium">
+                请确保单据内容清晰可见，光线充足。系统将自动提取CMR运单中的始发地、目的地、托运物及车牌号。
+            </p>
+</div>
+</main>
+<!-- Bottom Action Button (Full width at bottom) -->
+<footer class="p-4 shrink-0 bg-surface">
+<button class="w-full h-16 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-[0.98] transition-all relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-black/5 to-transparent"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<p class="font-headline font-extrabold text-lg tracking-wide">一键AI识别</p>
+</div>
+</button>
+</footer>
+<!-- Tactical Background Decoration -->
+<div class="fixed top-1/2 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 -left-24 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+</body></html>

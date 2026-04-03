@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>路径规划 - Horizon Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#329835",
+                    "primary-container": "#eaf5eb",
+                    "on-primary-container": "#0a310c",
+                    "primary-fixed-dim": "#9ad69c",
+                    "on-primary-fixed": "#002105",
+                    "background-light": "#f6f8f6",
+                    "background-dark": "#141e14",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f0f4f0",
+                    "surface-container": "#e8ede8",
+                    "outline": "#727971",
+                    "outline-variant": "#c2c9bf",
+                    "on-surface": "#191c19",
+                    "on-surface-variant": "#424941",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#a42d61",
+                    "surface-dim": "#d6dcd0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #becab8;
+            border-radius: 10px;
+        }
+        .route-active {
+            background: linear-gradient(135deg, #329835 0%, #4caf50 100%);
+        }
+        .custom-dashed-line {
+            background-image: linear-gradient(to bottom, #727971 50%, rgba(255, 255, 255, 0) 0%);
+            background-position: center;
+            background-size: 1.5px 8px;
+            background-repeat: repeat-y;
+        }
+        body {
+            min-height: 1450px;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-on-surface font-body flex flex-col">
+<!-- Top Navigation -->
+<nav class="sticky top-0 z-50 w-full flex items-center justify-between px-6 py-4 bg-slate-50/80 backdrop-blur-xl shadow-sm border-b border-outline-variant/15">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-all active:scale-95">
+<span class="material-symbols-outlined text-slate-900" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold tracking-tight text-slate-900 text-xl">路线规划</h1>
+</div>
+</nav>
+<!-- Tactical Cockpit Canvas -->
+<main class="relative flex-1 bg-surface-dim min-h-[1450px]">
+<!-- Map Background -->
+<div class="absolute inset-0 z-0 bg-[#e0f2f1]">
+<img alt="路线图" class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uikucGsSk4hxNqHCgD_LvYCssSR__NCpK8t4iDtFVASr2SJJiF-kHvEW2f8VuW6q0sJGgivfEMp_AucKgNlR2XyPd814T2iBqXQVUYvX_bhAWGM2t-2pyIUNmpN9p0XVBJ_MBfjBcC8PH8IS1caOM3A-NNpOnmntKZX2IsbVfvDy3IH8gYO8vPnutfpfmzXgd22YedAhCPZ7Inr_9JVTCNaUGBSIyk3hPehvlVA0K1jmFHZzRfn-Hm6qjEeo4c0h12CHUmI5QH9"/>
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewbox="0 0 1000 1000">
+<path class="opacity-80" d="M100,800 Q300,700 500,500 T900,200" fill="none" stroke="#329835" stroke-dasharray="1 10" stroke-linecap="round" stroke-width="6"></path>
+</svg>
+</div>
+<!-- Floating HUD Header -->
+<div class="absolute top-6 left-6 right-6 z-20">
+<div class="glass-panel p-5 rounded-3xl border border-outline-variant/15 shadow-[0px_12px_32px_rgba(0,21,80,0.08)] flex items-center gap-4">
+<div class="flex flex-col items-center gap-1 w-6">
+<div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="w-[2px] h-10 custom-dashed-line"></div>
+<div class="w-3 h-3 rounded-full bg-error ring-4 ring-error/20"></div>
+</div>
+<div class="flex-grow flex flex-col gap-4">
+<div class="relative">
+<span class="text-sm font-bold text-on-surface">阿拉山口口岸</span>
+<div class="absolute -bottom-2 left-0 right-0 h-px bg-outline-variant opacity-15"></div>
+</div>
+<div class="relative">
+<span class="text-sm font-bold text-on-surface">莫斯科谢列梅捷沃国际机场</span>
+</div>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</div>
+<!-- Floating Controls -->
+<div class="absolute right-6 top-48 flex flex-col gap-3 z-20">
+<button class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-on-surface border border-outline-variant/15 active:scale-90">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+<button class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-on-surface border border-outline-variant/15 active:scale-90">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+</div>
+<!-- Expanded Bottom Sheet Area -->
+<div class="absolute bottom-0 inset-x-0 z-30 flex flex-col">
+<div class="bg-white dark:bg-background-dark rounded-t-3xl shadow-[0px_-12px_32px_rgba(0,21,80,0.08)] border-t border-outline-variant/15 px-6 pt-3 pb-8 flex flex-col">
+<!-- Drag Handle -->
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full mx-auto mb-6 shrink-0"></div>
+<div class="flex flex-col gap-5">
+<!-- Route 01: Silk Road Center -->
+<div class="route-active p-[2px] rounded-3xl shadow-[0_12px_32px_rgba(50,152,53,0.12)] cursor-pointer">
+<div class="bg-surface-container-lowest rounded-[1.4rem] p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-primary-container text-primary">最均衡推荐</span>
+<h3 class="font-headline font-bold text-lg text-on-surface">路线 01: 丝路中轴</h3>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-primary leading-none">65h</p>
+<p class="text-[10px] font-bold text-outline uppercase">预计耗时</p>
+</div>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant mb-6 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+                            阿拉山口 → 阿拉木图 → 卡拉干达 → 阿斯塔纳 (绕城) → 库斯塔奈 → 俄罗斯 (叶卡捷琳堡) → 莫斯科
+                        </p>
+<div class="grid grid-cols-3 gap-4 border-t border-outline-variant/10 pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">ev_station</span>
+<div>
+<p class="text-[10px] text-outline font-bold">油耗估算</p>
+<p class="text-sm font-bold">1,420 L</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span>
+<div>
+<p class="text-[10px] text-outline font-bold">行程费用</p>
+<p class="text-sm font-bold text-on-surface">¥12,850</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">shield</span>
+<div>
+<p class="text-[10px] text-outline font-bold">风险等级</p>
+<p class="text-sm font-bold">低风险</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Route 02: Polar Express -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-red-100 text-red-700">最快送达</span>
+<h3 class="font-headline font-bold text-lg text-on-surface">路线 02: 极速北线</h3>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-on-surface leading-none">62h</p>
+<p class="text-[10px] font-bold text-outline uppercase">预计耗时</p>
+</div>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant mb-6 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+                        阿拉山口 → 多斯特克 (边境) → 阿拉木图 → 卡拉干达 → 阿斯塔纳 → 彼得罗巴甫洛夫斯克 (边境) → 俄罗斯 (车里雅宾斯克) → 喀山 → 莫斯科
+                    </p>
+<div class="grid grid-cols-3 gap-4 border-t border-outline-variant/10 pt-4 mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">ev_station</span>
+<div>
+<p class="text-[10px] text-outline font-bold">油耗估算</p>
+<p class="text-sm font-bold">1,580 L</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span>
+<div>
+<p class="text-[10px] text-outline font-bold">行程费用</p>
+<p class="text-sm font-bold text-on-surface">¥14,200</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg text-tertiary">error</span>
+<div>
+<p class="text-[10px] text-outline font-bold">风险等级</p>
+<p class="text-sm font-bold">中等风险</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center rounded-2xl p-4 border border-outline-variant/20 bg-red-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="text-sm font-semibold text-on-surface">线路难度较高，查看风险提示</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+<!-- Route 03: Economic Corridor -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-blue-100 text-blue-700">费用最低</span>
+<h3 class="font-headline font-bold text-lg text-on-surface">路线 03: 经济长廊</h3>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-on-surface leading-none">72h</p>
+<p class="text-[10px] font-bold text-outline uppercase">预计耗时</p>
+</div>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant mb-6 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+                        阿拉山口 → 阿拉木图 → 奇姆肯特 → 克孜勒奥尔达 → 阿克托别 → 俄罗斯 (奥伦堡) → 莫斯科
+                    </p>
+<div class="grid grid-cols-3 gap-4 border-t border-outline-variant/10 pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">ev_station</span>
+<div>
+<p class="text-[10px] text-outline font-bold">油耗估算</p>
+<p class="text-sm font-bold">1,210 L</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span>
+<div>
+<p class="text-[10px] text-outline font-bold">行程费用</p>
+<p class="text-sm font-bold text-on-surface">¥10,950</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<p class="text-[10px] text-outline font-bold">风险等级</p>
+<p class="text-sm font-bold">低风险</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-8 flex flex-col items-center gap-4">
+<button class="w-full h-16 rounded-2xl bg-gradient-to-r from-primary to-[#4caf50] text-white font-headline font-bold text-lg shadow-[0_8px_24px_rgba(50,152,53,0.25)] transition-all active:scale-95 flex items-center justify-center gap-3">
+                    进入行前确认
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="text-primary font-bold tracking-wide hover:underline transition-all">
+                    跳过，直接导航
+                </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

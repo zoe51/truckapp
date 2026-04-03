@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>事故上报 - Horizon Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#006b15", "on-primary": "#ffffff", "primary-container": "#1c8726", "on-primary-container": "#f7fff0", secondary: "#42673d", "on-secondary": "#ffffff", surface: "#f5fbef", "on-surface": "#171d16", "surface-variant": "#dee4d8", "on-surface-variant": "#3f4a3c", outline: "#6f7a6a", error: "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a", tertiary: "#a42d61", "on-tertiary": "#ffffff", "tertiary-container": "#c4467a", "on-tertiary-container": "#fffbff", "secondary-fixed-dim": "#a7d29e", "on-background": "#171d16", "surface-container-low": "#f0f6e9", "secondary-container": "#c0ebb6", "tertiary-fixed": "#ffd9e3", "surface-container": "#eaf0e3", "on-tertiary-fixed": "#3e001e", "surface-container-high": "#e4eade", "on-tertiary-fixed-variant": "#88144c", background: "#f5fbef", "primary-fixed": "#92fa89", "surface-dim": "#d6dcd0", "on-secondary-fixed-variant": "#2b4f27", "on-secondary-fixed": "#002202", "surface-container-highest": "#dee4d8", "on-primary-fixed": "#002202", "tertiary-fixed-dim": "#ffb0c9", "surface-bright": "#f5fbef", "surface-tint": "#006e15", "secondary-fixed": "#c3eeb8", "on-primary-fixed-variant": "#00530e", "inverse-on-surface": "#edf3e6", "surface-container-lowest": "#ffffff", "on-secondary-container": "#466c41", "primary-fixed-dim": "#77dd70", "inverse-surface": "#2c322a", "outline-variant": "#becab8", "inverse-primary": "#77dd70"}, fontFamily: {headline: ["Manrope"], body: ["Inter"], label: ["Inter"], display: "Manrope"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .headline-font { font-family: 'Manrope', sans-serif; }
+      .tactical-border { border: 1px solid rgba(0, 0, 0, 0.1); }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-10">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-surface-variant flex items-center justify-between px-4 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</span>
+<h1 class="text-sm font-extrabold headline-font tracking-[0.15em] text-on-surface uppercase">事故上报</h1>
+</div>
+<div class="flex items-center">
+<span class="text-[10px] font-black text-error bg-error-container px-2 py-1 rounded border border-error/20">实时分析</span>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-2xl mx-auto space-y-5">
+<!-- Page Title with Upload Button -->
+<div class="py-2 flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-extrabold headline-font text-on-surface tracking-tight">事故现场分析</h2>
+<p class="text-on-surface-variant text-xs mt-1 font-medium">AI 实时碰撞检测与证据固化系统</p>
+</div>
+<button class="bg-primary text-white rounded-full shadow-md active:scale-95 transition-transform flex items-center justify-center px-3 py-1.5 rounded-full"><span class="material-symbols-outlined text-lg" data-icon="add_a_photo">add_a_photo</span><span class="text-[10px] font-bold ml-1">+现场图片</span></button>
+</div>
+<!-- Tactical Surveillance View -->
+<section class="bg-black rounded-lg overflow-hidden relative shadow-lg">
+<div class="aspect-video w-full relative">
+<img alt="事故现场记录图" class="w-full h-full object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaXP-6NssTFRl0gIBf0mOAt85t7ueNBrJOxYEqfwnqn41kwDKeSSsKui3uayOOqHoDHtCh95ODeclP3YXa1rsKhwwDwAPn5Bns4wrhNw5j4y2wLf2J7Wd5N1egbAZFeriGWRxLlnZmfQJG55uEx9BI_VcgQiPFxNk02sAPblivNuLP8er5SSu24QNArQNXuzKYf22XMoZWIzX89vNrOVw5mRAiOeCshTIEkXsNO3w9FoRP5-m0pX5cVIMwQmq974npjsBDxS2vm1U"/>
+<!-- HUD Overlays -->
+<div class="absolute inset-0 p-4 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start">
+<div class="bg-primary px-2 py-0.5 rounded-sm">
+<span class="text-[9px] text-white font-bold tracking-widest uppercase">摄像头 01: 前向</span>
+</div>
+<div class="text-white text-[9px] font-mono leading-tight text-right drop-shadow-md">
+<div>2023-10-24</div>
+<div>16:52:07</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-error rounded-full animate-pulse"></div>
+<span class="text-white text-[10px] font-black tracking-tighter drop-shadow-md uppercase">已检测到碰撞 - 冲击瞬间</span>
+</div>
+</div>
+</div>
+<!-- Camera & Uploaded Photo Selection (Scrollable) -->
+<div class="p-2 flex gap-2 overflow-x-auto no-scrollbar bg-zinc-900 border-t border-white/10">
+<button class="flex-none px-4 py-2 bg-primary text-white text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 前向
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 右后
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 左侧
+                </button>
+<button class="flex-none px-4 py-2 bg-zinc-800 text-white/60 text-[10px] font-bold rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="videocam">videocam</span> 驾驶室
+                </button>
+<!-- Example User Uploaded Photos -->
+<div class="flex-none w-10 h-10 rounded border border-white/20 overflow-hidden opacity-60">
+<img alt="用户上传 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATXPtc697IYGZspJXvi71oo6H9Z2uyk95cfqLrGTq29THqUIMTt9dZLAliyOr8RTFI4ulCHavnIUPP_MRTKdifHDmEXn3q0eMY7beJWHBjaaf5Eqk92CyA-6cVu69zVkPZXkeAAPcDv1Xgub98GbBaT3iMKvg6UDOVurR9vsTCcDDuJDCbKbmczVgpQKGJBNnf6MuNJ0RQE8D-Piw0YSK_WaErlbaz84mWugEnVajSG5cg_aHjbI9D6zaJ1MbiOv89oXDhCyA-7J8"/>
+</div>
+<div class="flex-none w-10 h-10 rounded border border-white/20 overflow-hidden opacity-60">
+<img alt="用户上传 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP7ET1LWg4zjzypYj8aI5pjh6S8nCoIrpNJAI7bCE-apDybhcv7Rc11zLt9K_LWxQzNj_fv5eEpBI-xlSi39F6hzLViscQN8KAxMWakpf1Xt7gEOz5qCr1rgKjBmViSJxZVQZ3wRYlu-tYCboF5vp2p2WcsHzN-GOp-z39ik4PbwGu7dU_27fIqSduEONadZHM8xn1LrGIUHuGM-uBoepUKVpwgoUgxPBcyLVuvi7fa-DGonEokjULls85aEWwjoFvmjATts_wiQ0"/>
+</div>
+<button class="flex-none w-10 h-10 bg-zinc-800 rounded flex items-center justify-center border border-dashed border-white/20">
+<span class="material-symbols-outlined text-white/40 text-sm" data-icon="add">add</span>
+</button>
+</div>
+</section>
+<!-- AI Analysis Module -->
+<section class="bg-white p-5 rounded-lg border-l-4 border-primary shadow-sm space-y-4">
+<div class="flex items-center gap-2 w-full">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<h3 class="font-bold text-on-surface headline-font text-sm uppercase tracking-wider">AI 事故诊断报告</h3><button class="ml-auto flex items-center gap-1 px-2 py-1 border border-primary text-primary rounded-lg text-[10px] font-bold headline-font hover:bg-primary/5 transition-colors active:scale-95"><span class="material-symbols-outlined text-xs">refresh</span>重新分析</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="mt-1 h-8 w-1 bg-primary/20 rounded-full shrink-0"></div>
+<p class="text-xs leading-relaxed text-on-surface font-semibold">
+                        碰撞发生于 <span class="text-primary font-black">16:52:07</span>，当时车速为 <span class="text-primary font-black">34 km/h</span>。
+                    </p>
+</div>
+<div class="bg-surface p-4 rounded-lg border border-surface-variant/50">
+<p class="text-xs leading-relaxed text-on-surface-variant mb-2">
+                        前向摄像头数据表明：对方车辆（白色轿车）在未开启转向灯的情况下，从右侧车道强行并线，导致侧面碰撞。
+                    </p>
+<div class="pt-2 border-t border-surface-variant flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="verified">verified</span>
+<p class="text-[11px] font-bold text-on-surface">初步判定：我方无违规记录。对方未履行变道义务。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Integrity & Personnel Status -->
+<section class="grid grid-cols-1 gap-2">
+<div class="bg-white p-4 rounded-lg border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/5 p-2 rounded">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface uppercase tracking-wide">事故视频已归档</p>
+<p class="text-[9px] text-on-surface-variant">4路同步, 30秒高频取证</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="bg-white p-4 rounded-lg border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/5 p-2 rounded">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface uppercase tracking-wide">GPS 轨迹与数据封存</p>
+<p class="text-[9px] text-on-surface-variant">速度、G值、坐标已哈希加密</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-lg" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<!-- Personnel Status Confirmation - Changed to White Card -->
+<div class="bg-white p-4 rounded-lg border border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/5 p-2 rounded">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="person_alert">person_alert</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface uppercase tracking-wide">人员状态确认</p>
+<p class="text-[9px] text-on-surface-variant">请通过语音或手动确认人员安全情况</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error animate-pulse" data-icon="emergency_home">emergency_home</span>
+</div>
+</section>
+<!-- Critical Advisory - Changed to Prominent Red Background -->
+<section class="bg-error p-5 rounded-lg border-2 border-error/50 shadow-lg" style="background-color: #d9578b; border-color: rgba(217, 87, 139, 0.5);">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-white text-2xl shrink-0" data-icon="report">report</span>
+<div class="space-y-2">
+<h4 class="text-white font-black text-[11px] tracking-[0.1em] uppercase">现场行为守则 (CRITICAL)</h4>
+<p class="text-white/90 text-[10px] leading-relaxed">
+                        1. 严禁在现场承认任何形式的责任。<br/>
+                        2. 拒绝签署任何未经公司法律团队审核的文件。<br/>
+                        3. 保持冷静。切勿移动车辆。原地等待 SOP 指引。
+                    </p>
+</div>
+</div>
+</section>
+<!-- Command Interface -->
+<section class="space-y-3">
+<button class="w-full bg-primary hover:bg-blue-700 h-14 rounded-lg flex items-center justify-center gap-3 shadow-lg active:scale-[0.99] transition-all">
+<span class="material-symbols-outlined text-white" data-icon="play_circle">play_circle</span>
+<span class="text-white font-black headline-font text-sm uppercase tracking-widest">进入事故处理 SOP</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<button class="h-12 bg-surface-variant text-on-surface font-bold text-[10px] rounded-lg flex items-center justify-center gap-2 hover:bg-zinc-200 active:scale-[0.98] transition-all uppercase tracking-tight">
+<span class="material-symbols-outlined text-xs" data-icon="campaign">campaign</span> 一键告知车队
+                </button>
+<button class="h-12 bg-surface-variant text-on-surface font-bold text-[10px] rounded-lg flex items-center justify-center gap-2 hover:bg-zinc-200 active:scale-[0.98] transition-all uppercase tracking-tight">
+<span class="material-symbols-outlined text-xs" data-icon="description">description</span> 发起保险理赔
+                </button>
+</div>
+<!-- Footer-style Action Group -->
+</section>
+</main>
+</body></html>

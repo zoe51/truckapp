@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>行前确认 - The Horizon Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#714e00",
+              "on-primary-fixed": "#002204",
+              "inverse-primary": "#89d685",
+              "surface-container-high": "#e1e4de",
+              "inverse-surface": "#2d322c",
+              "secondary-fixed": "#d4e8d0",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#b8ccb5",
+              "on-secondary": "#ffffff",
+              "on-surface": "#191d18",
+              "on-primary-container": "#e6ffdf",
+              "primary": "#329835",
+              "on-secondary-fixed": "#111f10",
+              "error": "#ba1a1a",
+              "surface": "#f7fbf2",
+              "primary-container": "#329835",
+              "on-secondary-container": "#516350",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#8df78a",
+              "on-tertiary-container": "#ffedd6",
+              "secondary": "#516350",
+              "on-surface-variant": "#414940",
+              "primary-fixed-dim": "#89d685",
+              "surface-container-low": "#f1f5ec",
+              "surface-bright": "#f7fbf2",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdeac",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#191d18",
+              "surface-variant": "#dde5d9",
+              "tertiary-fixed-dim": "#ffba38",
+              "outline-variant": "#c1c9be",
+              "surface-dim": "#d7dbd3",
+              "surface-container": "#ebefe7",
+              "secondary-container": "#d4e8d0",
+              "inverse-on-surface": "#eff2ea",
+              "tertiary-container": "#916400",
+              "outline": "#717970",
+              "on-tertiary-fixed": "#281900",
+              "on-tertiary-fixed-variant": "#604100",
+              "on-primary-fixed-variant": "#005313",
+              "on-error-container": "#410002",
+              "on-secondary-fixed-variant": "#3a4b3a",
+              "surface-tint": "#329835",
+              "background": "#f7fbf2",
+              "surface-container-highest": "#dde5d9"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .headline-sm { font-family: 'Manrope', sans-serif; }
+      .glass-effect {
+        background: rgba(247, 251, 242, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .gradient-primary {
+        background: linear-gradient(135deg, #329835 0%, #4caf50 100%);
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<header class="w-full sticky top-0 z-50 bg-surface-container-low dark:bg-inverse-surface">
+<div class="flex items-center h-16 px-4 w-full bg-surface dark:bg-on-background">
+<button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="ml-2 font-['Manrope'] headline-sm font-bold tracking-tight text-primary dark:text-primary-fixed">行前确认</h1>
+</div>
+</header>
+<main class="max-w-4xl mx-auto p-4 space-y-6">
+<!-- Section 1: Route Dashboard -->
+<section class="space-y-4">
+<h2 class="text-on-surface-variant font-headline font-bold text-sm tracking-widest uppercase px-1">任务航线规划</h2>
+<div class="space-y-4">
+<!-- Main Route Card -->
+<div class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter">起始地</p>
+<p class="font-headline font-extrabold text-lg">阿拉山口 (CHN)</p>
+</div>
+<div class="flex flex-col items-center flex-1 px-4">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="local_shipping">local_shipping</span>
+<div class="w-full h-px bg-outline-variant/50 mt-2 relative">
+<span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface-container-lowest px-2 text-[10px] font-bold text-primary">5,420 KM</span>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter">目的地</p>
+<p class="font-headline font-extrabold text-lg">莫斯科 (RUS)</p>
+</div>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col items-center justify-center border border-outline-variant/20 shadow-sm text-center">
+<span class="material-symbols-outlined text-on-secondary-container mb-1 text-xl" data-icon="door_front">door_front</span>
+<p class="text-[10px] text-on-surface-variant font-medium leading-tight">跨境口岸</p>
+<p class="text-xl font-headline font-extrabold text-on-surface">02</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col items-center justify-center border border-outline-variant/20 shadow-sm text-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed mb-1 text-xl" data-icon="policy">policy</span>
+<p class="text-[10px] text-on-surface-variant font-medium leading-tight">路检点</p>
+<p class="text-xl font-headline font-extrabold text-on-surface">18</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col items-center justify-center border border-outline-variant/20 shadow-sm text-center">
+<span class="material-symbols-outlined text-on-primary-fixed mb-1 text-xl" data-icon="local_gas_station">local_gas_station</span>
+<p class="text-[10px] text-on-surface-variant font-medium leading-tight">可用加油站</p>
+<p class="text-xl font-headline font-extrabold text-on-surface">204</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Documents & Verification -->
+<section class="space-y-4">
+<h2 class="text-on-surface-variant font-headline font-bold text-sm tracking-widest uppercase px-1">证件与核验状态</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Driver Docs -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col h-full border border-outline-variant/30 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" data-icon="person_pin_circle">person_pin_circle</span>
+<span class="font-bold text-on-surface">司机证件</span>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant"><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>护照</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>签证</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>行驶证以及俄语翻译公证件</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>驾驶证以及俄语翻译公证件</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-error/40"></span><span>个人跨境保险</span></div><div class="flex items-center space-x-2"><span class="text-[10px] font-bold text-error">未准备</span><button class="text-[10px] font-bold text-primary underline underline-offset-2">去购买</button></div></li></ul>
+</div>
+<!-- Vehicle Docs -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col h-full border border-outline-variant/30 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" data-icon="minor_crash">minor_crash</span>
+<span class="font-bold text-on-surface">车辆文件</span>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>行驶证 (国际)</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>车辆通行证</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>车辆机械检定单</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>车辆跨境第三者强制保险</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-error/40"></span><span>车辆跨境商业险</span></div><div class="flex items-center space-x-2"><span class="text-[10px] font-bold text-error">未准备</span><button class="text-[10px] font-bold text-primary underline underline-offset-2">去购买</button></div></li></ul>
+</div>
+<!-- Cargo Docs -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex flex-col h-full border border-outline-variant/30 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-bold text-on-surface">货物文件</span>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>CMR 国际运单</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>发票 / 装箱单</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>贸易合同副本</span></div>
+<span class="text-[10px] font-bold text-primary">已备齐</span>
+</li>
+<li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span>货物跨境保险</span></div><span class="text-[10px] font-bold text-primary">已备齐</span></li><li class="flex items-center justify-between"><div class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-error/40"></span><span>货物超限证</span></div><div class="flex items-center space-x-2"><span class="text-[10px] font-bold text-error">未准备</span><button class="text-[10px] font-bold text-primary underline underline-offset-2">去上传</button></div></li></ul>
+</div>
+</div>
+</section>
+<!-- Section 3: Critical Warnings -->
+<section class="space-y-4">
+<h2 class="text-on-surface-variant font-headline font-bold text-sm tracking-widest uppercase px-1">战术温馨提示</h2>
+<div class="bg-surface-container-low p-6 rounded-lg border-l-4 border-primary">
+<div class="flex items-start space-x-4">
+<div class="flex-1 space-y-3">
+<h3 class="font-bold text-on-surface">行前重要风险提示</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex space-x-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="ac_unit">ac_unit</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">极寒天气警告：</strong>哈萨克北部气温已降至 <span class="text-error font-bold">-30℃</span>，请检查防冻液及燃油加热系统。
+                                </p>
+</div>
+<div class="flex space-x-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="visibility_off">visibility_off</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">夜间驾驶建议：</strong>西伯利亚路段夜间无照明且常有野生动物，建议在 20:00 前进入休息站。
+                                </p>
+</div>
+<div class="flex space-x-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="security">security</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">路检频次高：</strong>哈萨克斯坦境内路检点较为密集，请务必随身携带全套纸质单据。
+                                </p>
+</div>
+<div class="flex space-x-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="tire_repair">tire_repair</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">物资储备：</strong>进入无人区前，请备好至少 3 天的应急饮用水与高能量食物。
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 p-6 bg-surface-container-lowest/80 backdrop-blur-md">
+<div class="max-w-4xl mx-auto">
+<button class="w-full h-16 gradient-primary text-on-primary font-headline font-extrabold text-lg rounded-lg shadow-[0px_12px_32px_rgba(50,152,53,0.15)] active:scale-[0.98] transition-transform flex items-center justify-center space-x-3">
+<span class="material-symbols-outlined" data-icon="navigation">navigation</span>
+<span>我已熟悉，开始导航</span>
+</button>
+</div>
+</footer>
+</body></html>

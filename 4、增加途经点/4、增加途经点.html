@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#88144c",
+                    "on-surface-variant": "#3f4a3c",
+                    "secondary-container": "#c0ebb6",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#00530e",
+                    "background": "#f5fbef",
+                    "on-primary-fixed": "#002202",
+                    "on-tertiary-fixed": "#3e001e",
+                    "inverse-primary": "#77dd70",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffd9e3",
+                    "outline-variant": "#becab8",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-container": "#c4467a",
+                    "primary-fixed-dim": "#77dd70",
+                    "surface-tint": "#006e15",
+                    "on-secondary-fixed": "#002202",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#92fa89",
+                    "on-secondary-fixed-variant": "#2b4f27",
+                    "secondary-fixed": "#c3eeb8",
+                    "inverse-on-surface": "#edf3e6",
+                    "tertiary-fixed-dim": "#ffb0c9",
+                    "surface-container": "#eaf0e3",
+                    "primary-container": "#1c8726",
+                    "on-secondary-container": "#466c41",
+                    "primary": "#006b15",
+                    "secondary": "#42673d",
+                    "inverse-surface": "#2c322a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#f7fff0",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#171d16",
+                    "surface-container-high": "#e4eade",
+                    "surface-container-low": "#f0f6e9",
+                    "surface-dim": "#d6dcd0",
+                    "on-surface": "#171d16",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#a42d61",
+                    "surface": "#f5fbef",
+                    "surface-variant": "#dee4d8",
+                    "surface-bright": "#f5fbef",
+                    "surface-container-highest": "#dee4d8",
+                    "secondary-fixed-dim": "#a7d29e",
+                    "outline": "#6f7a6a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full tonal-shift-no-borders">
+<div class="flex items-center gap-4 flex-1">
+<button class="active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex-1 flex items-center bg-surface-container-low rounded-xl px-4 py-2 gap-3">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-headline font-bold text-lg tracking-tight placeholder-on-surface-variant/50 text-on-surface" placeholder="搜索地点" type="text" value="ru8505"/>
+<button class="active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col relative pt-24">
+<!-- Background Map Placeholder (Tactical Cockpit Feel) -->
+<!-- Search Canvas -->
+<div class="relative z-10 p-4 space-y-4 max-w-3xl mx-auto w-full">
+<!-- Search Input Widget -->
+<!-- Results Section Header -->
+<div class="flex items-center justify-between px-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant/70 uppercase font-headline">搜索结果 (1)</span>
+</div>
+<!-- Result Card: Tactical UI Pattern -->
+<div class="relative group">
+<!-- Decorative Accent removed per request -->
+<div class="glass-panel hover:bg-surface-container-lowest transition-colors duration-300 rounded-xl overflow-hidden shadow-sm flex flex-col md:flex-row border-0">
+<!-- Visual Reference -->
+<div class="w-full md:w-48 h-32 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="modern gas station on a highway in Russia at dawn with soft fog and dramatic industrial lighting professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBefJ3CR2NuOpeL5SMhOKoHidcia69EK3lR2Le3OobqVB20CjNx84cC-7y_PshDKUXM-sVBsuY04lnyrYNyZQE63cE9H_96D4POpNGDpSD55_jwvrbWy0ESKe43-ZWt0Po-o6uPaz90SKSGLEecPIzI_FrzFV0IU4DNiwUPbULRSx6kQkgtnjRjTObTCjKRvyqnUj0ASgHR9MJycrGrUL3Q-f0IKhWS1I4PmIIcC48vBFV0lVl_fXNczpHw1QYW32_CKkKUgqD8W5Y"/>
+</div>
+<!-- Content -->
+<div class="flex-1 p-5 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h2 class="font-headline font-extrabold text-xl text-on-surface">RU-8505 加油站</h2>
+<div class="px-3 py-1 rounded-full flex items-center gap-1.5 bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_gas_station</span>
+<span class="text-xs font-bold font-headline">营业中</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                M-7, 850km, Tatarstan, Russia
+                            </p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">距离</span>
+<span class="font-headline font-extrabold text-lg text-primary">距离 12km</span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">预计时间</span>
+<span class="font-headline font-extrabold text-lg text-on-surface">14 min</span>
+</div>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white p-4 rounded-xl shadow-lg hover:shadow-primary/20 active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">near_me</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Tactical Info (Asymmetric Bento Element) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-4 rounded-xl border-0 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-container">ev_station</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface-variant">柴油库存</div>
+<div class="font-headline font-bold text-on-surface">充足</div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl border-0 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">local_parking</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface-variant">卡车车位</div>
+<div class="font-headline font-bold text-on-surface">8/20 空余</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for specific map screens) -->
+</body></html>

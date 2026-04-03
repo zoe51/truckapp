@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>异常上报 - Horizon Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#329835",
+                        "primary-container": "#1c8726",
+                        "secondary": "#42673d",
+                        "background": "#f5fbef",
+                        "surface": "#f5fbef",
+                        "on-surface": "#171d16",
+                        "on-surface-variant": "#3f4a3c",
+                        "surface-container": "#eaf0e3",
+                        "surface-container-low": "#f0f6e9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e4eade",
+                        "surface-container-highest": "#dee4d8",
+                        "outline": "#6f7a6a",
+                        "outline-variant": "#becab8",
+                        "on-primary": "#ffffff",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-panel {
+            background: rgba(245, 251, 239, 0.9);
+            backdrop-filter: blur(20px);
+        }
+        body {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex: 1;
+        }
+        .custom-dropdown-open {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold text-lg tracking-tight text-primary">异常上报</h1>
+</div>
+<div class="w-10 h-10"></div>
+</div>
+</header>
+<main class="pt-20 pb-40 px-4 space-y-6">
+<!-- Section: Anomaly Selection (Expanded State) -->
+<section class="space-y-3 relative z-40">
+<div class="px-2">
+<h2 class="font-headline font-bold text-on-surface-variant text-sm tracking-widest uppercase">选择异常类型</h2>
+</div>
+<div class="relative">
+<!-- Selected State Box -->
+<div class="w-full p-4 pr-12 bg-surface-container-lowest border-2 border-primary rounded-t-2xl text-on-surface font-headline font-semibold flex items-center justify-between shadow-sm cursor-pointer">
+<span>请选择异常类型</span>
+<span class="material-symbols-outlined text-primary rotate-180 transition-transform">expand_more</span>
+</div>
+<!-- Expanded Dropdown Menu -->
+<div class="absolute top-full left-0 w-full bg-surface-container-lowest border-x-2 border-b-2 border-primary rounded-b-2xl custom-dropdown-open overflow-hidden max-h-[60vh] overflow-y-auto">
+<!-- Option 1 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">拥堵异常</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">长时间排队、低速通行（口岸 / 城市 / 检查站）</div>
+</button>
+<!-- Option 2 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">道路中断</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">封路、交通管制、事故阻断</div>
+</button>
+<!-- Option 3 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">地质风险</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">滑坡、塌方、泥石流、路基损毁</div>
+</button>
+<!-- Option 4 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">天气影响</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">暴雪、结冰、大雾、沙尘暴、强降雨</div>
+</button>
+<!-- Option 5 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group bg-primary/5">
+<div class="font-headline font-bold text-primary">边境异常</div>
+<div class="text-[11px] text-primary/80 mt-0.5">口岸关闭、通关限流、政策临时变化</div>
+</button>
+<!-- Option 6 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">检查/管控升级</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">临时检查点增加、严查车辆、通行变慢</div>
+</button>
+<!-- Option 7 -->
+<button class="w-full text-left p-4 hover:bg-primary/5 active:bg-primary/10 border-t border-outline-variant/10 transition-colors group">
+<div class="font-headline font-bold text-on-surface group-hover:text-primary">基础设施异常</div>
+<div class="text-[11px] text-on-surface-variant/80 mt-0.5">桥梁限行、道路施工、收费站异常</div>
+</button>
+</div>
+</div>
+</section>
+<!-- Section: Photo Upload -->
+<section class="space-y-3 opacity-40">
+<label class="px-2 font-headline font-bold text-on-surface-variant text-sm tracking-widest uppercase">现场照片</label>
+<div class="grid grid-cols-3 gap-3">
+<!-- Camera Trigger -->
+<button class="aspect-square flex flex-col items-center justify-center bg-surface-container-high rounded-2xl border-2 border-dashed border-outline-variant group">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl mb-1">add_a_photo</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">拍摄</span>
+</button>
+<!-- Placeholder Image 1 -->
+<div class="aspect-square rounded-2xl overflow-hidden shadow-sm relative">
+<img alt="Road crack detail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSkzsyOK36eTos1PfTZsIABMPPwHK0ZckDaeIr7uCxQ0O8mShUgy21F2a1UeLTjxqlhRHovQdbsOJX3tDZDZgJyV1qFxUjmjmFuMymOISTL6fRAJ8ZDDQ7nq5QIq8eoBrQqRUpgfSLcC-GJ1okWZ6pS5rCMEiWgb_Tc-YkTMRjCf-2YfB3nbyLs0wx30oWxLK3SathfT6rBsJjiHB8flRojk6L1DllWqrr-wTKCu03vGHmbphQG5PNosIoC6pb6rkbVGuMhcvDqyY"/>
+</div>
+<!-- Placeholder Image 2 -->
+<div class="aspect-square rounded-2xl overflow-hidden shadow-sm relative">
+<img alt="Traffic jam at distance" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdUG_8rUakxJho9fJTdXQSC_1sZayoyl0qaTb-1dvBsc8II3BKG0rT5-eUsEHUscMxWMRxZq9_kT1uEM0Ewr5F2rEf6dz2yheQWiBoSvQ0uM3mfi0ZzBAXeCK_kl9ZtRq0c290pFTCy9PSpuGXRL9y06d0jZjAbsilzXzOBleot06E0MVjQbD--0bE3fMQgc-fLim4ez2BLRwtCbVbkzrI3jrLA7sBDD7Llb7bIXrCFULhTdBXC7lUnT5e_lQii3gDbQyeK5sLHFU"/>
+</div>
+</div>
+</section>
+<!-- Section: Description -->
+<section class="space-y-3 opacity-40">
+<label class="px-2 font-headline font-bold text-on-surface-variant text-sm tracking-widest uppercase">文字说明</label>
+<div class="relative">
+<textarea class="w-full h-40 p-4 bg-surface-container-lowest border border-outline-variant rounded-2xl text-on-surface placeholder:text-outline/60 resize-none font-body shadow-sm" disabled="" placeholder="请详细描述路段异常情况..."></textarea>
+</div>
+</section>
+</main>
+<!-- Bottom Actions Container -->
+<div class="fixed bottom-0 left-0 w-full p-4 pb-8 glass-panel border-t border-outline-variant/10 z-50">
+<button class="w-full h-14 bg-primary/50 cursor-not-allowed rounded-2xl flex items-center justify-center gap-3 shadow-none text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+<span class="font-headline font-extrabold text-lg tracking-tight">立即上报</span>
+</button>
+</div>
+</body></html>

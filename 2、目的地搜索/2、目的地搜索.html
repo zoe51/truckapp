@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Horizon Protocol - Destination Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#329835",
+              "background-light": "#f6f8f6",
+              "background-dark": "#141e14",
+              "surface": "#fcfdfc",
+              "on-surface": "#191c1a",
+              "surface-container-low": "#f0f1f0",
+              "surface-container-high": "#e2e3e2",
+              "surface-container-lowest": "#ffffff",
+              "primary-container": "#b4f1b3",
+              "on-primary-container": "#002106",
+              "on-surface-variant": "#404943",
+              "outline": "#707973"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }</script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-shift-no-borders {
+        box-shadow: 0px 12px 32px rgba(0, 21, 80, 0.08);
+      }
+      .glass-hud {
+        background: rgba(248, 249, 250, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface select-none overflow-hidden h-screen flex flex-col bg-background-light">
+<!-- Top Search Bar (TopAppBar Context) -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full tonal-shift-no-borders">
+<div class="flex items-center gap-4 flex-1">
+<button class="active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex-1 flex items-center bg-surface-container-low rounded-xl px-4 py-2 gap-3">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-headline font-bold text-lg tracking-tight placeholder-on-surface-variant/50 text-on-surface" placeholder="搜索地点" type="text"/>
+<button class="active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-24 pb-4 px-6 overflow-y-auto scrollbar-hide">
+<!-- Recent History Tags -->
+<!-- Search Results (Logistics Cards) -->
+<section class="space-y-3"><h3 class="text-on-surface-variant font-label text-xs font-semibold uppercase tracking-widest mb-4">搜索结果</h3>
+<!-- Result Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between group transition-all active:bg-primary/5">
+<div class="flex flex-col gap-1">
+<div class="flex flex-col">
+<span class="font-headline font-bold text-lg leading-tight text-on-surface">莫斯科克里姆林宫</span>
+<span class="text-on-surface-variant text-sm font-label opacity-60">Московский Кремль</span>
+</div>
+<p class="text-on-surface-variant text-sm font-label mt-1">Moscow, Russia, 103132</p>
+</div>
+<div class="text-right flex flex-col items-end gap-2">
+<span class="text-primary font-bold font-headline">12.4 km</span>
+<button class="w-10 h-10 text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform bg-primary">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div>
+<!-- Result Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between group transition-all active:bg-primary/5">
+<div class="flex flex-col gap-1">
+<div class="flex flex-col">
+<span class="font-headline font-bold text-lg leading-tight text-on-surface">多莫杰多沃枢纽</span>
+<span class="text-on-surface-variant text-sm font-label opacity-60">DME Cargo Terminal</span>
+</div>
+<p class="text-on-surface-variant text-sm font-label mt-1">俄罗斯，莫斯科，103132</p>
+</div>
+<div class="text-right flex flex-col items-end gap-2">
+<span class="text-primary font-bold font-headline">12.4 公里</span>
+<button class="w-10 h-10 text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform bg-primary">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div>
+<!-- Result Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between group transition-all active:bg-primary/5">
+<div class="flex flex-col gap-1">
+<div class="flex flex-col">
+<span class="font-headline font-bold text-lg leading-tight text-on-surface">北方海运物流园</span>
+<span class="text-on-surface-variant text-sm font-label opacity-60">North Sea Logistics</span>
+</div>
+<p class="text-on-surface-variant text-sm font-label mt-1">莫斯科州，多莫杰多沃区</p>
+</div>
+<div class="text-right flex flex-col items-end gap-2">
+<span class="text-primary font-bold font-headline">45.2 公里</span>
+<button class="w-10 h-10 text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform bg-primary">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div></section>
+</main>
+<!-- Tactical Virtual Keyboard (Tactical Cockpit Feel) -->
+<section class="bg-surface-container-high pb-safe pt-4 px-2 select-none shadow-[0px_-8px_24px_rgba(0,0,0,0.05)] rounded-t-3xl border-t border-white/40">
+<div class="grid grid-cols-10 gap-1.5 mb-2 px-1">
+<!-- Row 1 -->
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">Q</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">W</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">E</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">R</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">T</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">Y</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">U</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">I</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">O</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">P</button>
+</div>
+<div class="grid grid-cols-9 gap-1.5 mb-2 px-4">
+<!-- Row 2 -->
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">A</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">S</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">D</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">F</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">G</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">H</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">J</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">K</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white transition-colors flex items-center justify-center active:bg-primary">L</button>
+</div>
+<div class="grid grid-cols-10 gap-1.5 mb-2 px-1">
+<!-- Row 3 -->
+<button class="col-span-1.5 bg-surface-container-highest h-12 rounded-lg flex items-center justify-center active:text-white active:bg-primary">
+<span class="material-symbols-outlined">shift</span>
+</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">Z</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">X</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">C</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">V</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">B</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">N</button>
+<button class="bg-surface-container-lowest h-12 rounded-lg font-headline font-bold text-on-surface active:text-white flex items-center justify-center active:bg-primary">M</button>
+<button class="col-span-2 bg-surface-container-highest h-12 rounded-lg flex items-center justify-center active:text-white active:bg-primary">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+<div class="grid grid-cols-4 gap-1.5 px-1 pb-4">
+<!-- Bottom Controls -->
+<button class="bg-surface-container-highest h-12 rounded-lg font-headline font-bold active:text-white active:bg-primary">123</button>
+<button class="col-span-2 bg-surface-container-lowest h-12 rounded-lg font-headline font-bold active:text-white active:bg-primary">空格</button>
+<button class="text-white h-12 rounded-lg font-headline font-bold shadow-lg shadow-primary/20 active:scale-95 transition-all active:bg-primary bg-primary">搜索</button>
+</div>
+</section>
+<!-- Bottom Navigation Shell (JSON Driven Logic) -->
+<!-- Decorative Background Glow -->
+<div class="fixed top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+</body></html>

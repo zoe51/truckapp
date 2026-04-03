@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#c4467a",
+              "on-tertiary-fixed-variant": "#88144c",
+              "tertiary-fixed-dim": "#ffb0c9",
+              "surface": "#f5fbef",
+              "outline": "#6f7a6a",
+              "on-error-container": "#93000a",
+              "on-secondary-container": "#466c41",
+              "surface-container-highest": "#dee4d8",
+              "on-secondary-fixed-variant": "#2b4f27",
+              "tertiary": "#a42d61",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-container": "#eaf0e3",
+              "outline-variant": "#becab8",
+              "on-surface-variant": "#3f4a3c",
+              "on-tertiary-container": "#fffbff",
+              "on-secondary-fixed": "#002202",
+              "on-background": "#171d16",
+              "inverse-surface": "#2c322a",
+              "secondary": "#42673d",
+              "secondary-fixed": "#c3eeb8",
+              "on-tertiary": "#ffffff",
+              "inverse-on-surface": "#edf3e6",
+              "tertiary-fixed": "#ffd9e3",
+              "on-surface": "#171d16",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#002202",
+              "error": "#ba1a1a",
+              "secondary-container": "#c0ebb6",
+              "surface-tint": "#006e15",
+              "on-primary-container": "#f7fff0",
+              "primary-fixed": "#92fa89",
+              "surface-variant": "#dee4d8",
+              "inverse-primary": "#77dd70",
+              "surface-container-high": "#e4eade",
+              "error-container": "#ffdad6",
+              "primary": "#329835",
+              "surface-bright": "#f5fbef",
+              "surface-dim": "#d6dcd0",
+              "primary-fixed-dim": "#77dd70",
+              "surface-container-low": "#f0f6e9",
+              "on-primary-fixed-variant": "#00530e",
+              "background": "#f5fbef",
+              "on-error": "#ffffff",
+              "primary-container": "#329835",
+              "on-tertiary-fixed": "#3e001e",
+              "secondary-fixed-dim": "#a7d29e"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #f5fbef;
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+<style>
+    body {
+      min-height: 100dvh;
+    }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-lg border-b border-outline-variant/10">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-5xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform p-2 rounded-full hover:bg-zinc-100 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-bold tracking-tight text-lg text-zinc-900">历史故障记录</h1>
+</div>
+<button class="active:scale-95 transition-transform p-2 rounded-full hover:bg-zinc-100 text-zinc-500">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-12 px-6 max-w-2xl mx-auto">
+<!-- History Records Section -->
+<div class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-on-surface-variant text-sm uppercase tracking-widest">所有故障记录</h3>
+<button class="flex items-center gap-1 text-primary text-xs font-bold bg-primary/10 px-3 py-1.5 rounded-full hover:bg-primary/20 transition-colors">
+<span>按时间排序</span>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Record Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/10 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h4 class="font-headline font-bold text-on-background">发动机异常</h4>
+</div>
+<p class="text-xs font-label text-on-surface-variant">2023-11-24 14:30</p>
+</div>
+<div class="px-3 bg-primary/10 text-primary border border-primary/20 rounded-full py-0.5">
+<span class="text-[10px] font-bold uppercase tracking-tighter">₽ 12,400</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant pl-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium">满洲里口岸 / Manzhouli Border</span>
+</div>
+</div>
+</div>
+<!-- Record Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/10 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-zinc-300"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-zinc-600 text-lg">tire_repair</span>
+<h4 class="font-headline font-bold text-on-background">轮胎破损</h4>
+</div>
+<p class="text-xs font-label text-on-surface-variant">2023-11-10 09:15</p>
+</div>
+<div class="px-3 bg-primary/10 text-primary border border-primary/20 rounded-full py-0.5">
+<span class="text-[10px] font-bold uppercase tracking-tighter">₽ 8,200</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant pl-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium">后贝加尔斯克 / Zabaykalsk</span>
+</div>
+</div>
+</div>
+<!-- Record Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/10 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-zinc-300"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-zinc-600 text-lg">electrical_services</span>
+<h4 class="font-headline font-bold text-on-background">电气系统故障</h4>
+</div>
+<p class="text-xs font-label text-on-surface-variant">2023-10-28 16:45</p>
+</div>
+<div class="px-3 bg-primary/10 text-primary border border-primary/20 rounded-full py-0.5">
+<span class="text-[10px] font-bold uppercase tracking-tighter">₽ 1,840</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant pl-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium">二连浩特口岸 / Erenhot Border</span>
+</div>
+</div>
+</div>
+<!-- Record Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/10 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex justify-between items-start pl-2">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">oil_barrel</span>
+<h4 class="font-headline font-bold text-on-background">漏油故障</h4>
+</div>
+<p class="text-xs font-label text-on-surface-variant">2023-10-15 08:00</p>
+</div>
+<div class="px-3 bg-primary/10 text-primary border border-primary/20 rounded-full py-0.5">
+<span class="text-[10px] font-bold uppercase tracking-tighter">₽ 3,500</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant pl-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<div class="flex flex-col">
+<span class="text-xs font-medium">赤塔物流中心 / Chita Logistics Hub</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

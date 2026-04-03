@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HORIZON AI - 跨境货运助手</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#f8f9fa",
+              "outline": "#737688",
+              "primary-fixed": "#e8f5e9",
+              "surface-dim": "#d9dadb",
+              "on-tertiary-fixed-variant": "#604100",
+              "on-tertiary-container": "#ffedd6",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "secondary-fixed-dim": "#bcc7de",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#3c475a",
+              "on-secondary-container": "#586377",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#111c2d",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-high": "#e7e8e9",
+              "primary": "#329835",
+              "surface-container": "#edeeef",
+              "on-background": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-fixed-variant": "#1b5e20",
+              "on-primary-container": "#e8f5e9",
+              "primary-fixed-dim": "#a5d6a7",
+              "on-tertiary": "#ffffff",
+              "secondary": "#545f72",
+              "on-surface-variant": "#434656",
+              "tertiary-fixed-dim": "#ffba38",
+              "secondary-container": "#d5e0f7",
+              "tertiary-fixed": "#ffdeac",
+              "tertiary": "#714e00",
+              "primary-container": "#329835",
+              "on-tertiary-fixed": "#281900",
+              "surface-bright": "#f8f9fa",
+              "tertiary-container": "#916400",
+              "inverse-primary": "#a5d6a7",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-tint": "#329835",
+              "surface-variant": "#e1e3e4",
+              "surface-container-low": "#f3f4f5",
+              "secondary-fixed": "#d8e3fa",
+              "outline-variant": "#c3c5d9",
+              "on-surface": "#191c1d",
+              "on-primary-fixed": "#002105",
+              "inverse-surface": "#2e3132"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem", 
+              "lg": "0.5rem", 
+              "xl": "1.5rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #329835 0%, #4caf50 100%);
+        }
+        body { font-family: 'Inter', sans-serif; height: 884px; width: 100%; overflow: hidden; margin: 0 auto; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .rounded-xl-custom { border-radius: 1.5rem !important; }
+        .chat-scroll-area { height: calc(884px - 140px); overflow-y: auto; scrollbar-width: none; }
+        .chat-scroll-area::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex flex-col relative">
+<main class="chat-scroll-area px-6 pt-12 pb-12 space-y-8 max-w-2xl mx-auto w-full">
+<!-- Back Button & Page Title -->
+<div class="mb-4 flex items-center">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined text-on-surface text-2xl">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold font-headline text-on-surface ml-4">你好，请问需要什么帮助？</h1>
+</div>
+<!-- Functional Scenario Cards -->
+<div class="space-y-4">
+<!-- Grid for the 4 Scenario Cards -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Encountering Inspection (遇到查验) -->
+<button class="bg-surface-container-lowest p-6 rounded-xl-custom text-center shadow-[0px_4px_16px_rgba(0,21,80,0.04)] active:scale-[0.95] transition-transform border border-transparent hover:border-primary/10 group flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" style="font-variation-settings: 'FILL' 1;">policy</span>
+</div>
+<span class="text-sm font-bold font-headline text-on-surface">遇到查验</span>
+</button>
+<!-- Accident Occurred (发生事故) -->
+<button class="bg-surface-container-lowest p-6 rounded-xl-custom text-center shadow-[0px_4px_16px_rgba(0,21,80,0.04)] active:scale-[0.95] transition-transform border border-transparent hover:border-primary/10 group flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" style="font-variation-settings: 'FILL' 1;">report_problem</span>
+</div>
+<span class="text-sm font-bold font-headline text-on-surface">发生事故</span>
+</button>
+<!-- Photo Translation (拍照翻译) -->
+<button class="bg-surface-container-lowest p-6 rounded-xl-custom text-center shadow-[0px_4px_16px_rgba(0,21,80,0.04)] active:scale-[0.95] transition-transform border border-transparent hover:border-primary/10 group flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<span class="text-sm font-bold font-headline text-on-surface">拍照翻译</span>
+</button>
+<!-- Daily Communication (日常沟通) -->
+<button class="bg-surface-container-lowest p-6 rounded-xl-custom text-center shadow-[0px_4px_16px_rgba(0,21,80,0.04)] active:scale-[0.95] transition-transform border border-transparent hover:border-primary/10 group flex flex-col items-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<span class="text-sm font-bold font-headline text-on-surface">日常沟通</span>
+</button>
+</div>
+</div>
+<!-- Chat Suggestions / Feed -->
+<div class="space-y-4">
+<div class="flex flex-col gap-3">
+<div class="bg-surface-container-low p-4 rounded-xl-custom flex gap-4 items-start relative">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">face</span>
+</div>
+<div class="space-y-2 flex-1">
+<p class="text-sm leading-relaxed">您的下一站是 **边境管制站 HZ-22**。需要我为您准备通关所需的俄语常用对话吗？</p>
+<div class="flex gap-2">
+<button class="text-xs bg-white border border-outline-variant/30 px-3 py-1.5 rounded-lg font-semibold text-primary hover:bg-primary hover:text-white transition-colors">准备对话</button>
+<button class="text-xs bg-white border border-outline-variant/30 px-3 py-1.5 rounded-lg font-semibold text-outline">暂时不用</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Optimized Chat Input Bar -->
+<div class="absolute bottom-0 left-0 w-full pb-8 pt-4 glass-panel z-40 border-t border-outline-variant/5 px-4">
+<div class="max-w-2xl mx-auto flex items-center gap-3 px-2">
+<!-- Pill-shaped Input Area -->
+<div class="flex-1 flex items-center gap-1 bg-white p-1 rounded-full shadow-[0px_2px_8px_rgba(0,0,0,0.04)] border border-outline-variant/20">
+<button class="w-10 h-10 flex items-center justify-center text-outline/60 hover:text-primary transition-colors active:scale-90 ml-1">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<input class="flex-1 bg-transparent px-2 py-2 border-none focus:ring-0 text-on-surface placeholder:text-outline/40 font-medium text-sm" placeholder="输入您的问题..." type="text"/>
+<button class="w-10 h-10 flex items-center justify-center text-outline/60 hover:text-primary transition-colors active:scale-90 mr-1" title="语音输入">
+<span class="material-symbols-outlined text-2xl">mic</span>
+</button>
+</div>
+<!-- Prominent Green Send Button -->
+<button class="bg-primary text-white rounded-full flex items-center justify-center shadow-[0px_4px_12px_rgba(50,152,53,0.3)] active:scale-90 hover:brightness-110 transition-all shrink-0 w-12 h-12">
+<span class="material-symbols-outlined text-2xl text-white ml-0.5" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</body></html>
